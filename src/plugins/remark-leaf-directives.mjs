@@ -60,6 +60,23 @@ const embedHandlers = {
     `
   },
 
+  // RuTube
+  rutube: (node) => {
+    const id = node.attributes?.id ?? ''
+    if (!id) {
+      console.warn('::rutube: пустой id — блок не создан')
+      return undefined
+    }
+    if (!/^[0-9a-f]{32}$/i.test(id)) {
+      console.warn(`::rutube: некорректный id "${id}" — блок не создан`)
+      return undefined
+    }
+    return `<figure><iframe src="https://rutube.ru/play/embed/${id.toLowerCase()}"
+      style="width:100%;aspect-ratio:16/9;border:0"
+      allow="clipboard-write; autoplay"
+      allowfullscreen loading="lazy"></iframe></figure>`
+  },
+
   // Bilibili
   bilibili: (node) => {
     const bvid = node.attributes?.id ?? ''
