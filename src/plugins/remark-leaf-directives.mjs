@@ -1,5 +1,8 @@
 import { visit } from 'unist-util-visit'
 
+// TASK-002: белый список пропорций рамки ::rutube (умолчание — 16/9)
+const RUTUBE_RATIOS = ['16/9', '9/16', '1/1', '4/3']
+
 const embedHandlers = {
   // GitHub Repository Card
   github: (node) => {
@@ -71,8 +74,13 @@ const embedHandlers = {
       console.warn(`::rutube: некорректный id "${id}" — блок не создан`)
       return undefined
     }
+    let ratio = node.attributes?.ratio ?? '16/9'
+    if (!RUTUBE_RATIOS.includes(ratio)) {
+      console.warn(`::rutube: неизвестный ratio "${ratio}" — заменён на 16/9`)
+      ratio = '16/9'
+    }
     return `<figure><iframe src="https://rutube.ru/play/embed/${id.toLowerCase()}"
-      style="width:100%;aspect-ratio:16/9;border:0"
+      style="width:100%;aspect-ratio:${ratio};border:0"
       allow="clipboard-write; autoplay"
       allowfullscreen loading="lazy"></iframe></figure>`
   },
