@@ -22,7 +22,7 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 
 - [x] Архив наследия донора (коммит 493c1b2)
 - [x] TASK-001: обработчик ::rutube в теме (коммит 83d74ed; ревью и ретест PASS; закрыт)
-- [ ] TASK-002: атрибут ratio у ::rutube (умолчание 16/9; шорты 9/16)
+- [x] TASK-002: атрибут ratio у ::rutube (умолчание 16/9; шорты 9/16)
 - [ ] TASK-003: VideoObject JSON-LD (REGULATION-CONVERSION, шаг 3)
 - [ ] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
       открытые вопросы: r2be.ru, ?t=
@@ -50,3 +50,5 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 - Задачи и промпты: docs/tasks/ (README — нумерация и процесс)
 - Контракт директив: RUTUBE.md, YOUTUBE.md
 - Реестры: src/data/authors.yaml, docs/REGISTRIES-GUIDE-V2.md
+
+- [x] TASK-002: атрибут ratio у ::rutube (коммит 14c6c8b; ретест PASS; закрыт 2026-12-13)
