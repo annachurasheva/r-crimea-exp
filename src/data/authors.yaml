@@ -1,0 +1,643 @@
+# ============================================================
+# РЕЕСТР АВТОРОВ И ИСТОЧНИКОВ (Single Source of Truth)
+# src/data/authors.yaml — единый источник данных для карточек
+# авторов и JSON-LD (Schema.org). Правки здесь — правки всего сайта.
+#
+# ТИПЫ ЗАПИСЕЙ (поле type, строго одно из):
+#   персона | библиотека | сообщество | организация | редакция | источник
+#
+# ПРАВИЛА:
+#   1. id — СТРОГО УНИКАЛЕН: не повторяется ни внутри этого файла,
+#      ни между реестрами (authors / units / cemeteries).
+#      Формат: строчные латиница+цифры+дефис, напр. ak-monay.
+#      id не переименовываем после публикации статей!
+#   2. ДАТЫ — строго без кавычек, формат YYYY-MM-DD:
+#         founding_date: 1862-07-01     (правильно)
+#      YAML превратит их в Date-объект — схема Zod через z.preprocess
+#      сама вернёт строку. Кавычки раздражают ESLint (yaml/plain-scalar).
+#   3. ПУСТЫЕ ЗНАЧЕНИЯ: строки — '', массивы — [].
+#      «Висячие» двоеточия (поле:) и null запрещены.
+#   4. НЕЗАПОЛНЕННЫЕ ПОЛЯ можно пропускать (optional), но канон записи
+#      удобнее копировать целиком (п. «лайфхак» в docs/REGISTRIES-GUIDE.md).
+#   5. schema_type должен согласовываться с type:
+#      персона -> Person, организации -> Organization.
+#   6. Разделяйте записи комментарием: # --- тип: Название ---
+#
+# ПОДРОБНОЕ РУКОВОДСТВО: docs/REGISTRIES-GUIDE.md
+# ПРИНЦИП ПРОЕКТА: мы НЕ переписываем базовый шаблон — только
+# добавляем изолированные надстройки (аддоны).
+# ============================================================
+
+# --- Персона: Олег Николаевич Квасов ---
+- id: kvasov-o-n
+  name: Квасов Олег Николаевич
+  type: персона
+  credentials: доктор исторических наук, доцент, заведующий кафедрой социально-гуманитарных наук Воронежского государственного лесотехнического университета имени Г.Ф. Морозова
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'г. Воронеж; e-mail: kvasovoleg@yandex.ru; автор статьи «Самое лучшее предназначение есть защищать свое Отечество» (рубрика «Герои и подвиги», «Военно-исторический журнал», 2026, № 9, history.ric.mil.ru, 30.09.2026); англоязычная версия подписи — O.N. Kvasov'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: заведующий кафедрой социально-гуманитарных наук
+  affiliation: Воронежский государственный лесотехнический университет имени Г.Ф. Морозова
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Воронеж
+
+# --- Персона: Алексей Валерьевич Исаев ---
+- id: isaev-a-v
+  name: Исаев Алексей Валерьевич
+  type: персона
+  credentials: кандидат исторических наук, руководитель направления ПАО «Вымпелком», военный историк
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'род. 15.08.1974, Ташкент; военный историк (Москва); e-mail: alex.v.isaev@gmail.com; автор статьи «Крымская ошибка Манштейна» («Военно-исторический журнал», history.ric.mil.ru, 30.03.2016)'
+  url: ''
+  sameAs:
+    - https://ru.wikipedia.org/wiki/Исаев,_Алексей_Валерьевич
+  image: ''
+  jobTitle: руководитель направления ПАО «Вымпелком»
+  affiliation: ПАО «Вымпелком»
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Москва
+
+# --- Редакция: журнал «Военно-исторический журнал» (history.ric.mil.ru) ---
+- id: voenno-istoricheskiy-zhurnal
+  name: Журнал «Военно-исторический журнал» (history.ric.mil.ru)
+  type: редакция
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://history.ric.mil.ru
+  note: 'ежемесячное издание Министерства обороны Российской Федерации, выходит с 1939 года; ISSN 0321-0626; издатель и правообладатель — ФГБУ «РИЦ «Красная звезда» Минобороны России (см. запись ric-krasnaya-zvezda); © ФГБУ «РИЦ «Красная звезда» Минобороны России'
+  url: https://history.ric.mil.ru
+  sameAs:
+    - https://ru.wikipedia.org/wiki/Военно-исторический_журнал
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name:
+    - ВИЖ
+    - history.ric.mil.ru
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ФГБУ «Редакционно-издательский центр «Красная звезда» Министерства обороны Российской Федерации
+  location: Москва
+
+# --- Редакция: ФГБУ «РИЦ «Красная звезда» Минобороны России (ric.mil.ru) ---
+- id: ric-krasnaya-zvezda
+  name: ФГБУ «Редакционно-издательский центр «Красная звезда» Министерства обороны Российской Федерации
+  type: редакция
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://ric.mil.ru
+  note: 'официальный сайт Редакционно-издательского центра Минобороны России (ric.mil.ru); издаёт газету «Красная звезда» (создана по решению Политбюро ЦК РКП(б) от 29 ноября 1923 г.) и другие периодические издания МО РФ; юрлицо зарегистрировано 01.07.1999; тел.: +7 (495) 941-23-80'
+  url: https://ric.mil.ru
+  sameAs:
+    - https://vk.ru/ric_mil_ru
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: Федеральное государственное бюджетное учреждение «Редакционно-издательский центр «Красная звезда» Министерства обороны Российской Федерации
+  alternate_name:
+    - РИЦ «Красная звезда» Минобороны России
+    - ric.mil.ru
+  founding_date: 1999-07-01
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: Министерство обороны Российской Федерации
+  location: '125284, Москва, Хорошёвское ш., д. 38'
+
+# --- Редакция: интернет-издание Bospor.com.ua (2008) ---
+- id: redaktsiya
+  name: Редакция (интернет-издание Bospor.com.ua)
+  type: редакция
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: http://www.bospor.com.ua
+  note: интернет-издание; материалы 2008 года
+  url: http://www.bospor.com.ua
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Персона: Борис Ильич Невзоров ---
+- id: nevzorov-b-i
+  name: Невзоров Борис Ильич
+  type: персона
+  credentials: кандидат исторических наук, доцент, Почетный профессор Европейского Университета, полковник в отставке
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'г.р. 1926; автор военно-исторического очерка «Московская битва 1941–1942» (Москва, 2006)'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: доцент
+  affiliation: Европейский Университет
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Сообщество: Поисковый отряд «Ак-Монай» (Феодосия) ---
+- id: ak-monay
+  name: Поисковый отряд «Ак-Монай»
+  type: сообщество
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://vk.ru/akmonai
+  note: 'поисковый отряд, Феодосия; руководитель — Кирилл Синдерович'
+  url: https://vk.ru/akmonai
+  sameAs:
+    - https://vk.ru/akmonai
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Феодосия
+
+# --- Персона: Кирилл Синдерович (руководитель отряда) ---
+- id: sinderovich-kirill
+  name: Синдерович Кирилл
+  type: персона
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://vk.ru/id32202743
+  note: руководитель поискового отряда «Ак-Монай»
+  url: https://vk.ru/id32202743
+  sameAs:
+    - https://vk.ru/id32202743
+  image: ''
+  jobTitle: руководитель поискового отряда
+  affiliation: Поисковый отряд «Ак-Монай»
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Библиотека: Национальная электронная библиотека (НЭБ) ---
+- id: neb
+  name: Национальная электронная библиотека (НЭБ)
+  type: библиотека
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://rusneb.ru
+  note: 'источник: документ «Московская битва 1941–1942 : военно-ист. очерк», автор — Невзоров Б.И., опубликован в 2006 году, Москва'
+  url: https://rusneb.ru
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Library
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Персона: Валентина Георгиевна Науменко ---
+- id: naumenko-v-g
+  name: Науменко Валентина Георгиевна
+  type: персона
+  credentials: историк, профессор
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'автор книги «Просто фронт. О морском десанте у феодосийских берегов» (Москва, «Прометей», 2006)'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: профессор
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Организация: АО «Информационная компания "Кодекс"» ---
+- id: kodeks
+  name: Информационная компания «Кодекс»
+  type: организация
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://kodeks.ru
+  note: 'Электронный фонд правовых и нормативно-технических документов; e-mail: spp@kodeks.ru'
+  url: https://kodeks.ru
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: Акционерное общество «Информационная компания "Кодекс"»
+  alternate_name:
+    - Кодекс
+    - kodeks.ru
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: '199004, Санкт-Петербург, Средний пр. В.О. д. 36/40, лит. А'
+
+# --- Персона: С.Н. Ткаченко (крымский военный историк) ---
+- id: tkachenko-s-n
+  name: Ткаченко С.Н.
+  type: персона
+  credentials: крымский военный историк
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'автор монографии «Хроника и военно-исторические очерки» (Симферополь, ИП Бровко А.А., 2018, 460 с., ISBN 978-5-6041129-1-5)'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: военный историк
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Персона: Анна Михайловна Косова ---
+- id: kosova-a-m
+  name: Косова Анна Михайловна
+  type: персона
+  credentials: координатор проекта «Крымский виртуальный некрополь»
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'г. Севастополь; род занятий — транспорт, логистика; e-mail: xdonatos@rambler.ru; тел.: +7 (978) 032-40-74'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: координатор проекта «Крымский виртуальный некрополь»
+  affiliation: Проект «Крымский виртуальный некрополь»
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Севастополь
+
+# --- Интернет-издание lenino.info (2025) ---
+- id: lenino_info_portal
+  name: Интернет-издание lenino.info
+  type: редакция
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://lenino.info
+  note: 'интернет-издание; материалы 2025 года, lenino.info@mail.ru'
+  url: https://lenino.info
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: 'Ленинский район, пгт Ленино, Республика Крым. Индекс 298200'
+# ------------------------------------------------------------
+# ПРИМЕРЫ-ШАБЛОНЫ (образцы заполнения для каждой секции)
+# ------------------------------------------------------------
+
+# --- Пример-шаблон: персона (Ху Ши) ---
+- id: hu-shi
+  name: Ху Ши
+  type: персона
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: ''
+  note: 'ПРИМЕР-ШАБЛОН: образец заполнения персоны'
+  url: ''
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Пример-шаблон: библиотека (Российская государственная библиотека) ---
+- id: rsl
+  name: Российская государственная библиотека
+  type: библиотека
+  credentials: ''
+  access: публичный
+  license_note: материал публичен; условия лицензии сверены по карточке каталога
+  link: /poiskoviki/
+  note: 'ПРИМЕР-ШАБЛОН: образец заполнения библиотеки; источник справочных материалов'
+  url: https://www.rsl.ru
+  sameAs:
+    - https://ru.wikipedia.org/wiki/Российская_государственная_библиотека
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Library
+  legal_name: ''
+  alternate_name:
+    - РГБ
+  founding_date: 1862-07-01
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Москва, Россия
+
+# --- Пример-шаблон: организация (расформированный НИИ) ---
+- id: nii-istorii-sssr
+  name: Институт истории СССР АН СССР
+  type: организация
+  credentials: ''
+  access: архивный
+  license_note: 'материалы из фондов ЦА РАН, статус публичный'
+  link: /poiskoviki/
+  note: 'ПРИМЕР-ШАБЛОН: образец заполнения организации (историческая, расформирована); расформирован в 1992, материалы переданы в ИРИ РАН'
+  url: ''
+  sameAs:
+    - https://ru.wikipedia.org/wiki/Институт_истории_СССР
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: ResearchOrganization
+  legal_name: Институт истории СССР Академии наук СССР
+  alternate_name:
+    - ИИ СССР
+  founding_date: 1936-01-01
+  dissolution_date: 1992-12-31
+  successor: ''
+  predecessor: []
+  parent_organization: Академия наук СССР
+  location: Москва, СССР
+
+# --- Пример-шаблон: источник (интернет-издание «по материалам») ---
+- id: xxx-2008
+  name: Интернет-издание «ХХХХ»
+  type: источник
+  credentials: ''
+  access: публичный
+  license_note: материал публичен
+  link: https://xxxx.example.com
+  note: 'ПРИМЕР-ШАБЛОН: образец заполнения источника; материалы 2008 года'
+  url: https://xxxx.example.com
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name: []
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# ------------------------------------------------------------
+# ИСТОЧНИК: Википедия (для статей, адаптированных из открытых источников)
+# ------------------------------------------------------------
+- id: wikipedia
+  name: Википедия (свободная энциклопедия)
+  type: источник
+  credentials: ''
+  access: публичный
+  license_note: CC BY-SA
+  link: 'https://ru.wikipedia.org'
+  note: 'Материалы, адаптированные из открытой энциклопедии (заполнено по умолчанию)'
+  url: 'https://ru.wikipedia.org'
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: Wikimedia Foundation
+  alternate_name: [Wikipedia, Википедия]
+  founding_date: 2001-01-15
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''
+
+# --- Организация: издательство MDPI (mdpi.com) ---
+- id: mdpi
+  name: Издательство MDPI (mdpi.com)
+  type: организация
+  credentials: ''
+  access: публичный
+  license_note: все журналы MDPI в открытом доступе; с 2008 года публикуются по лицензии Creative Commons Attribution (CC BY)
+  link: https://www.mdpi.com
+  note: 'международное издательство научных журналов открытого доступа, Базель, Швейцария; основано в июне 1996 года Шу-Кунем Линем как некоммерческий архив химических образцов Molecular Diversity Preservation International; в мае 2010 года издательская деятельность выделена в компанию MDPI AG (Multidisciplinary Digital Publishing Institute); штаб-квартира и юрлицо: St. Alban-Anlage 66, CH-4052 Basel; издатель журнала Biomolecules (см. запись biomolecules); день основания условен — источники дают только месяц'
+  url: https://www.mdpi.com
+  sameAs:
+    - https://ru.wikipedia.org/wiki/MDPI
+    - https://en.wikipedia.org/wiki/MDPI
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: MDPI AG (Multidisciplinary Digital Publishing Institute)
+  alternate_name:
+    - MDPI
+    - Molecular Diversity Preservation International
+    - Multidisciplinary Digital Publishing Institute
+  founding_date: 1996-06-01
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: 'St. Alban-Anlage 66, CH-4052 Basel, Switzerland'
+
+# --- Редакция: журнал Biomolecules (MDPI, EISSN 2218-273X) ---
+- id: biomolecules
+  name: Журнал Biomolecules (mdpi.com, EISSN 2218-273X)
+  type: редакция
+  credentials: ''
+  access: публичный
+  license_note: открытый доступ (MDPI); конкретный тип лицензии статьи проверять в карточке статьи
+  link: https://www.mdpi.com/journal/biomolecules
+  note: 'научный журнал открытого доступа по биомолекулам, издаётся MDPI с 2011 года; EISSN 2218-273X; издатель — MDPI (см. запись mdpi); пример статьи: https://www.mdpi.com/2218-273X/11/1/127 (Biomolecules, 2021, т. 11, вып. 1, ст. 127), перепощена также в PubMed'
+  url: https://www.mdpi.com/journal/biomolecules
+  sameAs:
+    - https://en.wikipedia.org/wiki/Biomolecules_(journal)
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Organization
+  legal_name: ''
+  alternate_name:
+    - Biomolecules
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: Издательство MDPI (mdpi.com)
+  location: 'St. Alban-Anlage 66, CH-4052 Basel, Switzerland'
+
+# --- Персона: канал Анны Чурашевой на YouTube (@crimea_roses) ---
+- id: anna-churasheva-youtube
+  name: Анна Чурашева (канал YouTube @crimea_roses)
+  type: персона
+  credentials: автор блога «Мемориал Корпечь, Крым», видеоблогер
+  access: публичный
+  license_note: ''
+  link: https://www.youtube.com/@crimea_roses
+  note: 'видеоканал-собственник видео блога; channel_id: UCqhG0Vpb3dYbt5cOaWO6Rfw (получен кнопкой «Поделиться → id канала», обратная проверка — feeds/videos.xml?channel_id=, см. docs/API-CALLSIGNS.md); зарегистрирован 18.06.2012; в описании канала служебный маркер 5aeeb71f-0ac6-4c58-beec-f6c0e932ab85 — самодельный, НЕ является позывным YouTube; e-mail и facebook — из вкладки «О канале»'
+  url: https://www.youtube.com/@crimea_roses
+  sameAs:
+    - https://www.youtube.com/@crimea_roses
+    - https://rutube.ru/channel/25097173/
+    - https://blog.roses-crimea.ru
+  image: ''
+  jobTitle: видеоблогер, автор блога
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name:
+    - '@crimea_roses'
+    - Anna Churasheva
+  founding_date: 2012-06-18
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Россия
+
+# --- Персона: канал «Эфиромасличная роза. Крым.» на RuTube ---
+- id: efiromaslichnaya-roza-rutube
+  name: Анна Чурашева — Эфиромасличная роза. Крым. (канал RuTube)
+  type: персона
+  credentials: автор блога «Мемориал Корпечь, Крым», видеоблогер
+  access: публичный
+  license_note: ''
+  link: https://rutube.ru/channel/25097173/
+  note: 'видеоканал-собственник видео блога на RuTube; зеркальная запись канала anna-churasheva-youtube (перекрёстная привязка в sameAs); позывной канала — 25097173; профиль и ролики канала — /api/video/person/25097173/, обратная проверка обязательна (см. docs/API-CALLSIGNS.md)'
+  url: https://rutube.ru/channel/25097173/
+  sameAs:
+    - https://rutube.ru/channel/25097173/
+    - https://www.youtube.com/@crimea_roses
+  image: ''
+  jobTitle: видеоблогер, автор блога
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name:
+    - Эфиромасличная роза. Крым.
+    - Roses Crimea
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Россия
+
+# --- Источник: плейлист «Кулинария» (RuTube, канал 25097173) ---
+- id: rutube-playlist-kulinariya
+  name: Плейлист «Кулинария» (RuTube, канал Эфиромасличная роза. Крым.)
+  type: источник
+  credentials: ''
+  access: публичный
+  license_note: ''
+  link: https://rutube.ru/plst/1357516/
+  note: 'плейлист канала efiromaslichnaya-roza-rutube, позывной — 1357516; НЕ источник VideoObject: плейлисты директивой не эмбедятся (YOUTUBE.md, раздел 3; RUTUBE.md, раздел 3), в постах остаётся обычной ссылкой; подходит для поля source при цитировании подборки целиком'
+  url: https://rutube.ru/plst/1357516/
+  sameAs: []
+  image: ''
+  jobTitle: ''
+  affiliation: ''
+  schema_type: Collection
+  legal_name: ''
+  alternate_name:
+    - Кулинария
+    - плейлист 1357516
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: ''

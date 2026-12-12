@@ -1,0 +1,510 @@
+# ============================================================
+# РЕЕСТР МЕМОРИАЛЬНЫХ КЛАДБИЩ (Single Source of Truth) — ЗАГОТОВКА
+# src/data/cemeteries.yaml — единый источник данных о локациях
+# захоронений: воинские кладбища, братские могилы, некрополи,
+# паспорта объектов культурного наследия, координаты, охранные статусы.
+#
+# СТАТУС: файл-заготовка. Коллекция `cemeteries`  зарегистрирована
+# в src/content.config.ts —
+# Активация = изолированный аддон (см. docs/REGISTRIES-GUIDE.md, раздел 5).
+#
+# ИСТОЧНИК ДАННЫХ:
+#   - Рабочая локация проекта: ЛЕНИНСКИЙ РАЙОН, РЕСПУБЛИКА КРЫМ.
+#     Актуальная выгрузка OBD Memorial по району:
+#     docs/Libraries/memorial_objects_leninskyi_r.csv — 14 учётных объектов+1 вне района (Шубино, перезахоронение):
+#     ВМС-номер, адрес, тип/состояние захоронения, количество погибших, шеф.
+#     Прочие файлы memorial_objects*.csv (550+ объектов по всей базе) — справочные,
+#     подключаются только по решению владельца проекта.
+#
+# ПРАВИЛА (общие для всех реестров, см. docs/REGISTRIES-GUIDE.md):
+#   1. id — СТРОГО УНИКАЛЕН внутри файла и между ВСЕМИ реестрами.
+#      Рекомендация: id строится из географии + номера ВМС:
+#      simferopolskiy-trudovoe, sevastopol-35-bb-nisha-18.
+#      Для однотипных ниш одного мемориала — суффикс nisha-NN.
+#   2. ДАТЫ — строго без кавычек, формат YYYY-MM-DD.
+#      Даты OBD вида «03.07.2015» переводим в ISO: 2015-07-03.
+#      Даты вида «__.__.1944» (день неизвестен) — пишем '1944' строкой
+#      в примечании или 1944-01-01 с пояснением в note — НЕ выдумываем точность.
+#   3. ПУСТЫЕ ЗНАЧЕНИЯ: строки — '', массивы — [], числа — пропускаем поле.
+#      null и «висячие» двоеточия запрещены.
+#   4. Разделяйте записи комментарием: # --- кладбище: Название ---
+#   5. ВНЕШНИЕ ССЫЛКИ НА СЕРВИСЫ МО РФ (obd-memorial.ru, memmo.ru и др.):
+#      официальное предупреждение Минобороны: «Для корректной и безопасной
+#      работы сайта Минобороны России и его сервисов используйте браузеры
+#      с поддержкой российских сертификатов или установите корневой сертификат
+#      Минцифры России». Практические следствия для реестра:
+#        (а) ссылки в полях url / sameAs храним как есть, но в note ставим
+#            метку [Минцифры] — читатель предупреждён о требовании сертификата;
+#        (б) автоматическую проверку доступности таких URL при сборке НЕ делаем
+#            (сервис недоступен без российского корневого сертификата);
+#            проверка ссылок — только ручная выборка из браузера с сертификатом;
+#        (в) карточка объекта должна быть САМОДОСТАТОЧНОЙ: все данные CSV
+#            (адрес, состояние, количество, шеф, ВМС-номер) уже продублированы
+#            в полях записи — внешняя неработающая ссылка не обесценивает карточку.
+# ============================================================
+
+# --- Кладбище/объект: с. Трудовое, могила и памятный знак (ЗАГОТОВКА-ОБРАЗЕЦ) ---
+# Скопируйте этот блок для каждой новой записи из CSV memorial_objects.
+- id: simferopolskiy-trudovoe
+  name: Могила и памятный знак, с. Трудовое # официальное/учётное название объекта
+  type: могила и памятный знак # братская могила | некрополь | кладбище | могила | мемориальный комплекс | ...
+  country: Россия # колонка country_burial
+  region: Республика Крым # колонка region_burial
+  location: 'Симферопольский р-н, с.п. Трудовское, с. Трудовое, Дом культуры, около' # current_burial (полная привязка)
+  coordinates: '' # '44.9xxx, 34.1xxx' — широта, долгота; пусто, пока нет данных
+  protection_status: '' # охранный статус ОКН (рег./фед., не охраняется) — из реестра ОКН
+  passport_number: 82-289/2023 # vmc_number — номер учёта ВМС 
+  obd_document_id: 2005950832 # document_id из OBD Memorial — якорь для перепроверки
+  primary_burial_object: '' # если первичное захоронение — другой объект (id из этого реестра)
+  rebural_from: '' # откуда перенесено (rebural_from из CSV)
+  date_created: '' # дата создания захоронения, ISO без кавычек
+  date_last_burial: '' # дата последнего захоронения, ISO без кавычек
+  burial_state: удовлетворительное # состояние (колонка burial_state)
+  graves_count: 1 # number — учтённые могилы
+  buried_total: 1 # number — всего захоронено
+  buried_known: '' # string — известных (OBD даёт то числа, то пустые)
+  buried_unknown: '1' # string — неизвестных
+  sponsor: Администрация с.п. Трудовское Симферопольского р-на # шеф/балансодержатель
+  units: [] # массив id соединений из units.yaml (кто здесь захоронен)
+  sources_authors: [] # массив id авторов/источников из authors.yaml
+  url: https://obd-memorial.ru/html/info.htm?id=2005950832 # primary_url
+  schema_type: Place # техническая схема Schema.org (Place/CemeteryPlot)
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'образец-заготовка из CSV memorial_objects-2026-10-10; сверка с реестром ОКН — отдельно; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Каменка, братская могила советских воинов (82-398/2014) ---
+- id: leninskiy-kamenka-82-398-2014
+  name: Братская могила советских воинов, с. Каменка
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Каменка, в 5 км на запад, возле крепости Арабат'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-398/2014
+  obd_document_id: 33125696
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1944'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 19
+  buried_known: '0'
+  buried_unknown: '19'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125696
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1944», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Каменское, братское кладбище советских воинов (82-388/2014) ---
+- id: leninskiy-kamenskoe-82-388-2014
+  name: Братское кладбище советских воинов, с. Каменское
+  type: братское кладбище советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Каменское, северная часть , берег Азовского моря'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-388/2014
+  obd_document_id: 33125107
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1941'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: неизвестно
+  buried_total: более 3000
+  buried_known: '97'
+  buried_unknown: более 2903
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125107
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1941», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Соляное, братская могила и памятный знак (82-397/2014) ---
+- id: leninskiy-solyanoe-82-397-2014
+  name: Братская могила советских воинов и памятный знак в честь воинов-односельчан, погибших в годы ВОВ, с. Соляное
+  type: братская могила советских воинов и памятный знак в честь воинов-односельчан, погибших в годы ВОВ
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Соляное, вблизи дороги на Каменское'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-397/2014
+  obd_document_id: 33125693
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: неизвестно
+  buried_known: '0'
+  buried_unknown: неизвестно
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125693
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Семисотка, группа могил советских воинов (82-387/2014) ---
+- id: leninskiy-semisotka-82-387-2014
+  name: Группа могил советских воинов, с. Семисотка
+  type: группа могил советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Семисотка, пер. Почтовый'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-387/2014
+  obd_document_id: 33125000
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1942'
+  burial_state: неудовлетворительное
+  graves_count: 6
+  buried_total: 702
+  buried_known: '102'
+  buried_unknown: '600'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125000
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1942»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Семисотка, ж/д станция Петрово, братская могила (82-395/2014) ---
+- id: leninskiy-semisotka-petrovo-82-395-2014
+  name: Братская могила советских воинов, с. Семисотка, ж/д станция Петрово
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Семисотка, железнодорожная станция Петрово, возле здания станции'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-395/2014
+  obd_document_id: 33125550
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 156
+  buried_known: '151'
+  buried_unknown: '5'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125550
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Каменское, северо-восточная часть, братская могила (82-389/2014) ---
+- id: leninskiy-kamenskoe-82-389-2014
+  name: Братская могила советских воинов, с. Каменское
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Каменское, северо-восточная часть, берег Азовского моря'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-389/2014
+  obd_document_id: 33125209
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 528
+  buried_known: '12'
+  buried_unknown: '516'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125209
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Каменское, братская могила советских воинов (82-399/2014) ---
+- id: leninskiy-kamenskoe-82-399-2014
+  name: Братская могила советских воинов, с. Каменское
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Каменское'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-399/2014
+  obd_document_id: 33125699
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 13
+  buried_known: '13'
+  buried_unknown: '0'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125699
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Фронтовое, братская могила советских воинов (82-391/2014) ---
+- id: leninskiy-frontovoe-82-391-2014
+  name: Братская могила советских воинов, с. Фронтовое
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Фронтовое'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-391/2014
+  obd_document_id: 33125288
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 3030
+  buried_known: '46'
+  buried_unknown: '2984'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125288
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Фронтовое (бывшее с. Хомогорка), братская могила (82-392/2014) ---
+- id: leninskiy-frontovoe-homogorka-82-392-2014
+  name: Братская могила советских воинов, с. Фронтовое (бывшее с. Хомогорка)
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Фронтовое (бывшее с. Хомогорка), 2 км восточнее'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-392/2014
+  obd_document_id: 33125338
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1942'
+  date_last_burial: '1944'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 760
+  buried_known: '120'
+  buried_unknown: '640'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125338
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1942», дата последнего захоронения: «__.__.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Фронтовое, севернее, братское кладбище (82-390/2014) ---
+- id: leninskiy-frontovoe-82-390-2014
+  name: Братское кладбище советских воинов, с. Фронтовое
+  type: братское кладбище советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Фронтовое, севернее, 1,3 км'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-390/2014
+  obd_document_id: 33125225
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: 1942-01
+  date_last_burial: 1944-04
+  burial_state: удовлетворительное
+  graves_count: неизвестно
+  buried_total: 3310
+  buried_known: '59'
+  buried_unknown: '3251'
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125225
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.01.1942», дата последнего захоронения: «__.04.1944»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Фронтовое, южная окраина, братская могила (82-396/2014) ---
+- id: leninskiy-frontovoe-82-396-2014
+  name: Братская могила советских воинов, с. Фронтовое
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Семисотский с/с, с. Фронтовое, южная окраина села, возле дамбы'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-396/2014
+  obd_document_id: 33125680
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1941'
+  date_last_burial: '1945'
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: неизвестно
+  buried_known: '9'
+  buried_unknown: неизвестно
+  sponsor: Исполнительный комитет Семисотского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125680
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); по OBD дата создания: «__.__.1941», дата последнего захоронения: «__.__.1945»; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Ячменное, братская могила советских воинов (82-394/2014) ---
+- id: leninskiy-yachmennoe-82-394-2014
+  name: Братская могила советских воинов, с. Ячменное
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Батальненский с/с, с. Ячменное'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-394/2014
+  obd_document_id: 33125487
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: ''
+  date_last_burial: ''
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 640
+  buried_known: '59'
+  buried_unknown: '581'
+  sponsor: Исполнительный комитет Батальненского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125487
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); даты создания и последнего захоронения по OBD не указаны; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Южное, братская могила советских воинов (82-393/2014) ---
+- id: leninskiy-yuzhnoe-82-393-2014
+  name: Братская могила советских воинов, с. Южное
+  type: братская могила советских воинов
+  country: Россия
+  region: Республика Крым
+  location: 'Ленинский р-н, Батальненский с/с, с. Южное'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-393/2014
+  obd_document_id: 33125463
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: ''
+  date_last_burial: ''
+  burial_state: удовлетворительное
+  graves_count: 1
+  buried_total: 21
+  buried_known: '20'
+  buried_unknown: '1'
+  sponsor: Исполнительный комитет Батальненского с/с
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33125463
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Ленинский р-н); даты создания и последнего захоронения по OBD не указаны; [Минцифры] ссылка OBD требует российский корневой сертификат'
+
+# --- Кладбище/объект: с. Шубино, памятный знак в честь воинов-односельчан (82-319) ---
+- id: kirovskiy-shubino-82-319
+  name: Памятный знак в честь воинов-односельчан, с. Шубино
+  type: памятный знак в честь воинов-односельчан
+  country: Россия
+  region: Республика Крым
+  location: 'Кировский р-н, с. Шубино, ул. Ленино'
+  coordinates: ''
+  protection_status: ''
+  passport_number: 82-319
+  obd_document_id: 33123905
+  primary_burial_object: ''
+  rebural_from: ''
+  date_created: '1941'
+  date_last_burial: '1945'
+  burial_state: ''
+  graves_count: неизвестно
+  buried_total: 42
+  buried_known: '0'
+  buried_unknown: '42'
+  sponsor: Токаревский сельский совет
+  units: []
+  sources_authors: []
+  url: https://obd-memorial.ru/html/info.htm?id=33123905
+  schema_type: Place
+  sameAs: []
+  image: ''
+  license_note: ''
+  access: публичный
+  note: 'данные OBD memorial_objects-2026-10-10 (Кировский р-н); по OBD дата создания: «__.__.1941», дата последнего захоронения: «__.__.1945»; [Минцифры] ссылка OBD требует российский корневой сертификат'
