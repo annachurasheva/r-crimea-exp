@@ -211,3 +211,22 @@ a:target-current {
 #toc-toggle:checked ~ #toc-accordion-wrapper {
   --at-apply: '2xl:rows-[0fr]';
 }
+/* TASK-006F (ревью 2026-12-16): иконка-якорь заголовка ("звено цепи")
+   без размерных ограничений раздувалась на всю колонку. Возвращаем 1em. */
+article :is(h1, h2, h3, h4, h5, h6) a svg,
+article a[href^="#"] > svg {
+  width: 1em !important;
+  height: 1em !important;
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
+/* Плееры ::rutube/::ok/::vk: рамка ratio на всю колонку текста.
+   figure в теме сжимается по содержимому, iframe падал до intrinsic 300px. */
+article figure {
+  display: block;
+  width: 100%;
+}
+article figure > iframe {
+  width: 100%;
+}
