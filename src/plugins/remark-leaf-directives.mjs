@@ -1,7 +1,16 @@
 import { visit } from 'unist-util-visit'
 
-// TASK-002: белый список пропорций рамки ::rutube (умолчание — 16/9)
-const RUTUBE_RATIOS = ['16/9', '9/16', '1/1', '4/3']
+// TASK-006R: белый список пропорций рамки embed-плееров (умолчание — 16/9)
+const EMBED_RATIOS = ['16/9', '9/16', '1/1', '4/3']
+
+function resolveRatio(node, name) {
+  let ratio = node.attributes?.ratio ?? '16/9'
+  if (!EMBED_RATIOS.includes(ratio)) {
+    console.warn(`::${name}: неизвестный ratio "${ratio}" — заменён на 16/9`)
+    ratio = '16/9'
+  }
+  return ratio
+}
 
 const embedHandlers = {
   // GitHub Repository Card
@@ -74,11 +83,7 @@ const embedHandlers = {
       console.warn(`::rutube: некорректный id "${id}" — блок не создан`)
       return undefined
     }
-    let ratio = node.attributes?.ratio ?? '16/9'
-    if (!RUTUBE_RATIOS.includes(ratio)) {
-      console.warn(`::rutube: неизвестный ratio "${ratio}" — заменён на 16/9`)
-      ratio = '16/9'
-    }
+    const ratio = resolveRatio(node, 'rutube')
     return `<figure><iframe src="https://rutube.ru/play/embed/${id.toLowerCase()}"
       style="width:100%;aspect-ratio:${ratio};border:0"
       allow="clipboard-write; autoplay"
@@ -96,11 +101,7 @@ const embedHandlers = {
       console.warn(`::ok: некорректный id "${id}" — блок не создан`)
       return undefined
     }
-    let ratio = node.attributes?.ratio ?? '16/9'
-    if (!RUTUBE_RATIOS.includes(ratio)) {
-      console.warn(`::ok: неизвестный ratio "${ratio}" — заменён на 16/9`)
-      ratio = '16/9'
-    }
+    const ratio = resolveRatio(node, 'ok')
     return `<figure><iframe src="https://ok.ru/videoembed/${id}"
       style="width:100%;aspect-ratio:${ratio};border:0"
       allow="clipboard-write; autoplay"
@@ -123,12 +124,8 @@ const embedHandlers = {
       console.warn(`::vk: некорректный id "${id}" — блок не создан`)
       return undefined
     }
-    let ratio = node.attributes?.ratio ?? '16/9'
-    if (!RUTUBE_RATIOS.includes(ratio)) {
-      console.warn(`::vk: неизвестный ratio "${ratio}" — заменён на 16/9`)
-      ratio = '16/9'
-    }
-    return `<figure><iframe src="https://vk.com/video_ext.php?oid=${oid}&id=${id}"
+    const ratio = resolveRatio(node, 'vk')
+    return `<figure><iframe src="https://vk.com/video_ext.php?oid=${oid}&amp;id=${id}"
       style="width:100%;aspect-ratio:${ratio};border:0"
       allow="clipboard-write; autoplay"
       allowfullscreen loading="lazy"></iframe></figure>`
@@ -146,7 +143,7 @@ const embedHandlers = {
     <figure>
       <iframe
         class="bilibili-player"
-        src="//player.bilibili.com/player.html?isOutside=true&bvid=${bvid}&p=1&autoplay=0&muted=0"
+        src="//player.bilibili.com/player.html?isOutside=true&amp;bvid=${bvid}&amp;p=1&amp;autoplay=0&amp;muted=0"
         title="Bilibili video player"
         allowfullscreen
         loading="lazy"
