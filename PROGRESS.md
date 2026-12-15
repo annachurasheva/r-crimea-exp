@@ -27,15 +27,16 @@
 Windows 10 (кастом) + PowerShell 7.6.10 + GitHub Desktop 4.0.0.
 Node 24.5.0 — проект НЕ корректен на Node 22. Команды давать только в pwsh-синтаксисе.
 
-## Статус (2026-12-13)
+## Статус (2026-12-16)
 
 - [x] Архив наследия донора (коммит 493c1b2)
 - [x] TASK-001: обработчик ::rutube в теме (коммит 83d74ed; ревью и ретест PASS; закрыт)
 - [x] TASK-002: атрибут ratio у ::rutube (коммит 14c6c8b; ретест PASS; закрыт 2026-12-13)
 - [~] TASK-003: VideoObject JSON-LD — реализация отозвана (коммит a3380aa,
       онлайн-fetch); переработка — TASK-003R
-- [ ] TASK-006: обработчики ::ok и ::vk (offline, ratio; контракты docs/OK.md, docs/VK.md) — выполняется ДО TASK-003R
-- [ ] TASK-006R: ratio-хелпер resolveRatio + EMBED_RATIOS; & -> &amp; в src (vk, bilibili); поведение и warn-строки не менять (docs/tasks/TASK-006R-ratio-helper.md)
+- [x] TASK-006: обработчики ::ok и ::vk (offline, ratio; контракты docs/OK.md, docs/VK.md) — коммит 4aaeb19; ревью пройден; визуальный PASS 2026-12-16; ЗАКРЫТ
+- [x] TASK-006R: ratio-хелпер resolveRatio + EMBED_RATIOS; & -> &amp; в src (vk, bilibili) — ревью пройден; визуальный PASS 2026-12-16; ЗАКРЫТ (docs/tasks/TASK-006R-ratio-helper.md)
+- [x] TASK-006F: CSS-щит темы — иконка-якорь заголовка 1em; плееры ratio на всю колонку — ревью пройден; визуальный PASS 2026-12-16; ЗАКРЫТ (docs/tasks/TASK-006F-theme-css-shield.md)
 - [ ] TASK-003R: VideoObject офлайн — резолвер в src/utils/author.ts (resolveVideoObjects); видео-резолв из реестра `src/data/authors.yaml`
       по образцу `authorIds`; сети нет
 - [ ] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
