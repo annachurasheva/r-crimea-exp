@@ -34,7 +34,8 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 - [x] TASK-002: атрибут ratio у ::rutube (коммит 14c6c8b; ретест PASS; закрыт 2026-12-13)
 - [~] TASK-003: VideoObject JSON-LD — реализация отозвана (коммит a3380aa,
       онлайн-fetch); переработка — TASK-003R
-- [ ] TASK-003R: video.ts офлайн — резолв роликов из реестра `src/data/authors.yaml`
+- [ ] TASK-006: обработчики ::ok и ::vk (offline, ratio; контракты docs/OK.md, docs/VK.md) — выполняется ДО TASK-003R
+- [ ] TASK-003R: VideoObject офлайн — резолвер в src/utils/author.ts (resolveVideoObjects); видео-резолв из реестра `src/data/authors.yaml`
       по образцу `authorIds`; сети нет
 - [ ] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
       открытые вопросы: r2be.ru, ?t=
@@ -61,7 +62,7 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 - Онбординг-контекст: `docs/archive/MIGRATION.md`
 - Регламент конвертации: `REGULATION-CONVERSION.md`
 - SEO-разметка VideoObject: `RUTUBE-SEO.md`
-- Контракты директив: `RUTUBE.md`, `YOUTUBE.md`
+- Контракты директив: `RUTUBE.md`, `YOUTUBE.md`, `OK.md`, `VK.md`
 - Задачи и промпты: `docs/tasks/` (README — нумерация и процесс)
 - Реестры: `src/data/authors.yaml`, `docs/REGISTRIES-GUIDE-V2.md`
 
@@ -71,6 +72,7 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
   RuTube-запрос замедлял рендер до ~5 с (лог: `5642ms`), разметка зависела от сети.
 - Принцип: **на сборке сети нет вообще**; метаданные видео — из подготовленного
   источника (аналог реестра `authors.yaml`).
+- Резолвер VideoObject — один, в `src/utils/author.ts` (resolveVideoObjects); отдельный `video.ts` не создаётся (TASK-003R).
 - **`RUTUBE-SEO.md`, п. 4 (fetch на сборке с кэшем) — ОТМЕНЁН** этим решением.
 
 ## Решение 2026-12-13 (3): ролики живут в `authors.yaml` (отдельный `video.yaml` не создаём)
