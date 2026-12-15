@@ -35,6 +35,7 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 - [~] TASK-003: VideoObject JSON-LD — реализация отозвана (коммит a3380aa,
       онлайн-fetch); переработка — TASK-003R
 - [ ] TASK-006: обработчики ::ok и ::vk (offline, ratio; контракты docs/OK.md, docs/VK.md) — выполняется ДО TASK-003R
+- [ ] TASK-006R: ratio-хелпер resolveRatio + EMBED_RATIOS; & -> &amp; в src (vk, bilibili); поведение и warn-строки не менять (docs/tasks/TASK-006R-ratio-helper.md)
 - [ ] TASK-003R: VideoObject офлайн — резолвер в src/utils/author.ts (resolveVideoObjects); видео-резолв из реестра `src/data/authors.yaml`
       по образцу `authorIds`; сети нет
 - [ ] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
@@ -56,13 +57,15 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
   решение в TASK-004: (а) оставить ссылкой + инструкция автору, (б) резолвить редирект.
 - ?t= (таймкод): в v1 отбрасывается (`RUTUBE.md`).
 - iframe без title (WCAG): отложено.
+- iframe без `sandbox` (как эталон ::rutube): отложено; усиление — отдельным решением, в TASK-006R не включать.
+- VK `hash`: v1 без него — ролики «по ссылке» не играют, встраивание может быть запрещено владельцем; экспорт VK сейчас — `vkvideo.ru/video_ext.php` с `hash`. Поддержка — отдельной задачей (решение владелицы).
 
 ## Где что лежит
 
 - Онбординг-контекст: `docs/archive/MIGRATION.md`
 - Регламент конвертации: `REGULATION-CONVERSION.md`
 - SEO-разметка VideoObject: `RUTUBE-SEO.md`
-- Контракты директив: `RUTUBE.md`, `YOUTUBE.md`, `OK.md`, `VK.md`
+- Контракты директив: `RUTUBE.md`, `YOUTUBE.md`, `docs/OK.md`, `docs/VK.md`
 - Задачи и промпты: `docs/tasks/` (README — нумерация и процесс)
 - Реестры: `src/data/authors.yaml`, `docs/REGISTRIES-GUIDE-V2.md`
 
