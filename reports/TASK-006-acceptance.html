@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приёмка TASK-006 / 006R / 006F · Розы Крыма</title>
+<style>
+:root{
+  --bg:#150a10; --bg2:#1d0f16; --surface:#241319; --overlay:#2e1820; --line:#3d2029;
+  --rose:#e0356b; --rose-deep:#a91d4c; --petal:#ff8fb0; --amber:#f2a33c; --green:#43d193;
+  --blue:#5fa8e8; --danger:#ff5d5d; --text:#f4e9ed; --muted:#c4aeb6; --faint:#8f7a82;
+  --serif:Georgia,'Times New Roman',serif; --sans:system-ui,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,'Cascadia Code',Consolas,monospace; --nav-h:64px;
+}
+html[data-theme=light]{
+  --bg:#faf4f1; --bg2:#f3e8e6; --surface:#fffafa; --overlay:#f6e9ea; --line:#e5cfd3;
+  --rose:#c81e56; --rose-deep:#a01343; --petal:#e0567f; --amber:#a86a10; --green:#177a52;
+  --blue:#2f6fb0; --danger:#c53030; --text:#2b141b; --muted:#6d5058; --faint:#9b838a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden;
+  scrollbar-width:thin;scrollbar-color:var(--rose-deep) var(--bg2)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--rose-deep),var(--rose));border-radius:6px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:var(--petal)}
+::selection{background:var(--rose);color:#fff}
+.aurora{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(52rem 34rem at 12% -6%,rgba(224,53,107,.20),transparent 60%),
+  radial-gradient(44rem 30rem at 92% 12%,rgba(95,168,232,.12),transparent 62%),
+  radial-gradient(40rem 30rem at 70% 96%,rgba(242,163,60,.10),transparent 60%),
+  linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%)}
+.aurora::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(30rem 22rem at 30% 40%,rgba(255,143,176,.10),transparent 65%);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-4%,-2%) rotate(-2deg)}to{transform:translate(5%,4%) rotate(3deg)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;display:flex;align-items:center;gap:14px;
+  padding:0 clamp(14px,4vw,40px);background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.02rem;white-space:nowrap;color:var(--text);text-decoration:none}
+.brand svg{flex:none}
+.navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.86rem;padding:7px 11px;border-radius:999px;white-space:nowrap;border:1px solid transparent;transition:.2s}
+.navlinks a:hover{color:var(--text);border-color:var(--line)}
+.navlinks a.on{color:#fff;background:linear-gradient(120deg,var(--rose-deep),var(--rose));border-color:transparent}
+html[data-theme=light] .navlinks a.on{color:#fff}
+.iconbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.2s}
+.iconbtn:hover{color:var(--petal);border-color:var(--rose);transform:translateY(-1px)}
+main{max-width:1060px;margin:0 auto;padding:calc(var(--nav-h) + 34px) clamp(16px,4vw,32px) 90px}
+section{scroll-margin-top:calc(var(--nav-h) + 18px);margin-bottom:74px}
+.kicker{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc,var(--rose));font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.12;margin:10px 0 8px;font-weight:600}
+h2{font-family:var(--serif);font-size:clamp(1.4rem,3vw,1.9rem);margin:8px 0 20px;font-weight:600}
+h2 .n{color:var(--acc,var(--rose));font-family:var(--mono);font-size:.8em;margin-right:10px}
+.lede{color:var(--muted);max-width:62ch}
+.hero{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
+.stamp{width:150px;height:150px;flex:none;transform:rotate(-8deg);animation:stamp .7s cubic-bezier(.2,1.4,.4,1) both .35s;filter:drop-shadow(0 8px 24px rgba(224,53,107,.35))}
+@keyframes stamp{from{transform:rotate(-8deg) scale(1.7);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.chip.pass{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.stat{background:linear-gradient(165deg,var(--surface),var(--overlay));border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--rose),var(--petal),var(--amber))}
+.stat b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--text)}
+.stat span{font-size:.76rem;color:var(--faint);letter-spacing:.04em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font:600 .9rem var(--sans);cursor:pointer;transition:.2s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);border-color:var(--rose);box-shadow:0 8px 22px rgba(224,53,107,.22)}
+.btn.primary{background:linear-gradient(120deg,var(--rose-deep),var(--rose));border-color:transparent;color:#fff}
+.btn.primary:hover{box-shadow:0 10px 26px rgba(224,53,107,.4)}
+.btn svg{flex:none}
+.rail{position:relative;padding-left:26px}
+.rail::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--rose),var(--petal),var(--amber),var(--green))}
+.commit{position:relative;padding:13px 16px;margin-bottom:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;transition:.2s}
+.commit:hover{border-color:color-mix(in srgb,var(--acc,var(--rose)) 55%,var(--line));transform:translateX(4px)}
+.commit::before{content:"";position:absolute;left:-24px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--dot,var(--rose));box-shadow:0 0 0 4px var(--bg),0 0 12px var(--dot,var(--rose))}
+.hash{font-family:var(--mono);font-size:.84rem;color:var(--petal);background:var(--overlay);padding:2px 9px;border-radius:7px;border:1px solid var(--line)}
+.commit .msg{flex:1 1 320px;font-size:.93rem}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:6px;color:#fff;background:var(--dot,var(--rose))}
+.date{font-family:var(--mono);font-size:.76rem;color:var(--faint)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(170deg,var(--surface),var(--overlay));border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-family:var(--serif);font-size:1.12rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;color:#fff;background:var(--green)}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--faint)}
+.row .v{font-family:var(--mono);color:var(--text);text-align:right}
+.row .v.ok{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:14px}
+th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code,.code{font-family:var(--mono);font-size:.8rem;background:var(--overlay);border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:var(--petal);word-break:break-all}
+.warnline{font-family:var(--mono);font-size:.8rem;color:var(--amber)}
+.note{margin-top:16px;border-left:3px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--surface));border-radius:0 12px 12px 0;padding:14px 18px;font-size:.9rem;color:var(--muted)}
+.note b{color:var(--text)}
+.note.blue{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--surface))}
+.contracts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{background:linear-gradient(170deg,var(--surface),var(--overlay));border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.cc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc)}
+.cc h3{font-family:var(--mono);font-size:1.05rem;color:var(--acc);margin-bottom:12px}
+.cc .lab{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:12px 0 4px}
+.ratios{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ratio{font-family:var(--mono);font-size:.74rem;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.ratio.def{color:#fff;background:var(--acc);border-color:transparent}
+.vlist{display:grid;gap:10px}
+.vitem{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vitem .ic{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--green);margin-top:2px}
+.vitem.warn .ic{background:var(--amber)}
+.vitem p{font-size:.92rem}
+.vitem small{display:block;color:var(--faint);font-size:.8rem;margin-top:2px}
+.debts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.debt{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface)}
+.debt h4{font-size:.95rem;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.debt h4 .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+.debt p{font-size:.85rem;color:var(--muted)}
+pre.md{margin-top:16px;background:var(--overlay);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font:0.8rem/1.7 var(--mono);color:var(--text);white-space:pre-wrap;scrollbar-width:thin;scrollbar-color:var(--rose-deep) var(--overlay)}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--faint);font-size:.82rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.hero>*{animation:rise .7s ease both}
+.hero>*:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:linear-gradient(120deg,var(--rose-deep),var(--rose));color:#fff;padding:12px 22px;border-radius:12px;font:600 .9rem var(--sans);box-shadow:0 12px 34px rgba(224,53,107,.45);transition:transform .35s cubic-bezier(.2,1.2,.4,1);z-index:99}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}.contracts{grid-template-columns:1fr}.grid2,.debts{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.stamp{width:112px;height:112px;position:absolute;right:0;top:-6px;opacity:.9}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media print{nav,.aurora,#toast,.actions,.iconbtn{display:none!important}body{background:#fff;color:#1c0d13}body::after{display:none}main{padding-top:0}.card,.cc,.commit,.vitem,.debt,.stat,pre.md{border-color:#d8c2c8;background:#fff;color:#1c0d13}.reveal{opacity:1;transform:none}.lede,.row .k,.vitem small,.debt p{color:#5a4048}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="brand" href="#top">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 23c-4 0-8-3.4-8-8.2C5 9.6 9 4.6 13 2c4 2.6 8 7.6 8 12.8C21 19.6 17 23 13 23Z" fill="#e0356b"/><path d="M13 21c-2.6-1.4-4.6-4-4.6-7.2 0-3 1.8-6 4.6-8.2 2.8 2.2 4.6 5.2 4.6 8.2 0 3.2-2 5.8-4.6 7.2Z" fill="#ff8fb0"/><path d="M13 18.4c-1.4-.9-2.4-2.4-2.4-4.2 0-1.7 1-3.3 2.4-4.5 1.4 1.2 2.4 2.8 2.4 4.5 0 1.8-1 3.3-2.4 4.2Z" fill="#a91d4c"/></svg>
+    <span>Приёмка · r-crimea-exp</span>
+  </a>
+  <div class="navlinks" id="navlinks">
+    <a href="#verdict">Вердикт</a><a href="#commits">Коммиты</a><a href="#checks">Проверки</a>
+    <a href="#contracts">Контракты</a><a href="#visual">Визуальная</a><a href="#debt">Долг</a>
+  </div>
+  <button class="iconbtn" id="theme" title="Тема: тёмная / светлая" aria-label="Переключить тему">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+</nav>
+
+<main id="top">
+
+<section id="verdict" style="--acc:var(--rose)">
+  <div class="hero">
+    <div>
+      <div class="kicker">Протокол приёмки · 16 декабря 2026</div>
+      <h1>Розы Крыма: обработчики<br>::ok · ::vk · ratio-рамки</h1>
+      <p class="lede">TASK-006, TASK-006R и TASK-006F прошли ревью и приёмку: CI SourceCraft и локальная машина, контрактные warn, визуальная проверка владелицей. Сети на сборке нет — протокол тоже офлайн.</p>
+      <div class="chips">
+        <span class="chip pass">TASK-006 · PASS</span><span class="chip pass">TASK-006R · PASS</span><span class="chip pass">TASK-006F · PASS</span>
+        <span class="chip">Node 24.5.0</span><span class="chip">astro 6.1.5</span><span class="chip">pnpm 10.33.0</span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copyMd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Скопировать запись в PROGRESS.md</button>
+        <button class="btn" id="dlMd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>Скачать .md</button>
+        <button class="btn" id="print"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Печать / PDF</button>
+      </div>
+    </div>
+    <svg class="stamp" viewBox="0 0 150 150" aria-label="Штамп PASS">
+      <defs><path id="cir" d="M75 15a60 60 0 1 1 0 120a60 60 0 1 1 0-120"/></defs>
+      <circle cx="75" cy="75" r="70" fill="none" stroke="#e0356b" stroke-width="3"/>
+      <circle cx="75" cy="75" r="52" fill="none" stroke="#e0356b" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text font-family="Georgia,serif" font-size="30" fill="#e0356b" text-anchor="middle" x="75" y="82" font-weight="bold">PASS</text>
+      <text font-family="Consolas,monospace" font-size="10.5" fill="#ff8fb0" letter-spacing="2.5"><textPath href="#cir">ПРИЁМКА · 16.12.2026 · РЕВЬЮ ·</textPath></text>
+    </svg>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><b data-count="0">0</b><span>ошибок astro check</span></div>
+    <div class="stat reveal"><b data-count="70">0</b><span>файлов проверено</span></div>
+    <div class="stat reveal"><b data-count="5">0</b><span>страниц собрано</span></div>
+    <div class="stat reveal"><b data-count="3">0</b><span>warn — все по контракту</span></div>
+    <div class="stat reveal"><b data-count="7">0</b><span>коммитов в цепочке</span></div>
+  </div>
+</section>
+
+<section id="commits" style="--acc:var(--petal)">
+  <div class="kicker">Хронология</div>
+  <h2><span class="n">01</span>Цепочка коммитов</h2>
+  <div class="rail">
+    <div class="commit reveal" style="--dot:var(--rose)"><span class="hash">4aaeb19</span><span class="msg">feat(embeds): ::ok and ::vk directive handlers (offline, ratio-aware); docs contracts</span><span class="tag">feat</span><span class="date">15.12</span></div>
+    <div class="commit reveal" style="--dot:var(--blue)"><span class="hash">5fb2cf3</span><span class="msg">docs: TASK-006 review fixes — VK hash failure-mode, warn wording, TASK-006R registered, tracker pointers</span><span class="tag" style="--dot:var(--blue)">docs</span><span class="date">15.12</span></div>
+    <div class="commit reveal" style="--dot:var(--petal)"><span class="hash">8120354</span><span class="msg">refactor(embeds): shared resolveRatio helper (EMBED_RATIOS); escape &amp; in vk/bilibili src</span><span class="tag" style="--dot:var(--petal)">refactor</span><span class="date">15.12</span></div>
+    <div class="commit reveal" style="--dot:var(--faint)"><span class="hash">3f46cdb</span><span class="msg">chore(ci): trigger build-retypeset workflow on main branch</span><span class="tag" style="--dot:var(--faint)">chore</span><span class="date">15.12</span></div>
+    <div class="commit reveal" style="--dot:var(--amber)"><span class="hash">2d8c822</span><span class="msg">test(embeds): real ok/vk/rutube links in test-video-embeds</span><span class="tag" style="--dot:var(--amber)">test</span><span class="date">15.12</span></div>
+    <div class="commit reveal" style="--dot:var(--green)"><span class="hash">347917d</span><span class="msg">fix(theme): constrain heading-anchor icon to 1em; full-width ratio embed figures</span><span class="tag" style="--dot:var(--green)">fix</span><span class="date">16.12</span></div>
+    <div class="commit reveal" style="--dot:var(--blue)"><span class="hash">808eaf6</span><span class="msg">docs(theme): add TASK-006F; close TASK-006/006R in PROGRESS and task index</span><span class="tag" style="--dot:var(--blue)">docs</span><span class="date">16.12</span></div>
+  </div>
+</section>
+
+<section id="checks" style="--acc:var(--green)">
+  <div class="kicker">Сверка сред</div>
+  <h2><span class="n">02</span>CI SourceCraft и локаль</h2>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3>CI · SourceCraft <span class="pill">EXIT 0</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">Образ</span><span class="v">node:24.5.0 (docker)</span></div>
+        <div class="row"><span class="k">Коммит сборки</span><span class="v">2d8c822</span></div>
+        <div class="row"><span class="k">Установка</span><span class="v">896 пакетов · 12.7 s</span></div>
+        <div class="row"><span class="k">astro check</span><span class="v ok">0 errors · 0 warnings · 0 hints</span></div>
+        <div class="row"><span class="k">astro build</span><span class="v ok">5 страниц · 23.35 s</span></div>
+        <div class="row"><span class="k">Сжатие</span><span class="v">CSS 3.27 KB · HTML 13.16 KB · JS 5.36 KB</span></div>
+        <div class="row"><span class="k">apply-lqip</span><span class="v ok">no images to process</span></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Локаль · Windows <span class="pill">CHECK CLEAN</span></h3>
+      <div class="rows">
+        <div class="row"><span class="k">Окружение</span><span class="v">Node 24.5.0 · pwsh 7.6.10</span></div>
+        <div class="row"><span class="k">astro check</span><span class="v ok">70 файлов · 0 / 0 / 0</span></div>
+        <div class="row"><span class="k">dev-сервер</span><span class="v">ready in 5195 ms · :4321</span></div>
+        <div class="row"><span class="k">warn при sync</span><span class="v ok">3 / 3 по контракту</span></div>
+        <div class="row"><span class="k">Сеть сборки</span><span class="v ok">fetch отсутствует</span></div>
+        <div class="row"><span class="k">Визуально</span><span class="v ok">иконки 1em · плееры в колонку</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:16px">
+    <h3>Контрактные warn — точные строки <button class="btn" id="expand" style="margin-left:auto;padding:7px 14px;font-size:.78rem">Развернуть всё</button></h3>
+    <table>
+      <thead><tr><th>Источник в тест-посте</th><th>Строка в консоли</th><th>Поведение</th></tr></thead>
+      <tbody>
+        <tr><td><code>::ok{id="abc"}</code></td><td class="warnline">::ok: некорректный id "abc" — блок не создан</td><td>плеер не рендерится, страница жива</td></tr>
+        <tr><td><code>::vk{oid="abc" …}</code></td><td class="warnline">::vk: некорректный oid "abc" — блок не создан</td><td>плеер не рендерится, страница жива</td></tr>
+        <tr><td><code>ratio="21/9"</code></td><td class="warnline">::vk: неизвестный ratio "21/9" — заменён на 16/9</td><td>блок создан с умолчанием 16/9</td></tr>
+      </tbody>
+    </table>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--muted);font-size:.88rem">MaxListenersExceededWarning и долгий старт dev — что это</summary>
+      <p style="margin-top:10px;font-size:.88rem;color:var(--muted)">11 слушателей на FSWatcher — шум вотчера Vite в dev-режиме, не утечка в коде проекта и не дефект TASK-006. Долгий первый запуск локали складывается из <code>astro check</code> перед dev, ре-оптимизации зависимостей Vite и двойной синхронизации контента (~30 с на холодную); продакшен-сборка статична и собирается за ~23 с. Iframe-плееры догружаются браузером с ok.ru / vk.com — это сеть браузера, не сборка.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contracts" style="--acc:var(--blue)">
+  <div class="kicker">Контракты директив</div>
+  <h2><span class="n">03</span>Что зафиксировано в docs</h2>
+  <div class="contracts">
+    <div class="cc reveal" style="--acc:var(--amber)">
+      <h3>::ok</h3>
+      <div class="lab">Валидация</div><span class="code">id: ^\d+$</span>
+      <div class="lab">embed</div><span class="code">ok.ru/videoembed/{id}</span>
+      <div class="lab">watch</div><span class="code">ok.ru/video/{id}</span>
+      <div class="lab">ratio</div>
+      <div class="ratios"><span class="ratio def">16/9</span><span class="ratio">9/16</span><span class="ratio">1/1</span><span class="ratio">4/3</span></div>
+    </div>
+    <div class="cc reveal" style="--acc:var(--blue)">
+      <h3>::vk</h3>
+      <div class="lab">Валидация</div><span class="code">oid: ^-?\d+$ · id: ^\d+$</span>
+      <div class="lab">embed</div><span class="code">vk.com/video_ext.php?oid={oid}&amp;id={id}</span>
+      <div class="lab">watch</div><span class="code">vkvideo.ru/video{oid}_{id}</span>
+      <div class="lab">ratio</div>
+      <div class="ratios"><span class="ratio def">16/9</span><span class="ratio">9/16</span><span class="ratio">1/1</span><span class="ratio">4/3</span></div>
+    </div>
+    <div class="cc reveal" style="--acc:var(--rose)">
+      <h3>::rutube</h3>
+      <div class="lab">Валидация</div><span class="code">id: [0-9a-f]{32}</span>
+      <div class="lab">embed</div><span class="code">rutube.ru/play/embed/{hex}</span>
+      <div class="lab">Общий хелпер</div><span class="code">resolveRatio(node, name)</span>
+      <div class="lab">ratio</div>
+      <div class="ratios"><span class="ratio def">16/9</span><span class="ratio">9/16</span><span class="ratio">1/1</span><span class="ratio">4/3</span></div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:16px">
+    <h3>Ссылка → директива</h3>
+    <table>
+      <tbody>
+        <tr><td><code>https://ok.ru/video/{id}</code></td><td><code>::ok{id="{id}"}</code></td></tr>
+        <tr><td><code>https://vk.com/video-123_456</code></td><td><code>::vk{oid="-123" id="456"}</code></td></tr>
+        <tr><td><code>https://vkvideo.ru/video-123_456</code></td><td><code>::vk{oid="-123" id="456"}</code></td></tr>
+      </tbody>
+    </table>
+    <div class="note blue"><b>Рефактор 8120354:</b> warn-строки байт-в-байт прежние, <code>EMBED_RATIOS</code> обслуживает три платформы, <code>&amp;</code> в src vk/bilibili экранирован. Следующий кандидат — Dzen: хелпер уже готов.</div>
+  </div>
+</section>
+
+<section id="visual" style="--acc:var(--rose)">
+  <div class="kicker">Приёмка владелицей · живая машина</div>
+  <h2><span class="n">04</span>Визуальная проверка</h2>
+  <div class="vlist">
+    <div class="vitem reveal"><span class="ic">✓</span><p>Гигантские иконки-«звенья цепи» у заголовков устранены (347917d).<small>Подтверждено владелицей 16.12: якорь-иконка снова в строку текста, 1em.</small></p></div>
+    <div class="vitem reveal"><span class="ic">✓</span><p>Плееры ::ok / ::vk / ::rutube — рамка ratio на всю колонку текста.<small>Вертикальный 9/16 и горизонтальный 16/9 рендерятся корректно, без intrinsic-сжатия до 300px.</small></p></div>
+    <div class="vitem reveal"><span class="ic">✓</span><p>VK-ролик играет после замены ссылки в тест-посте (2d8c822).<small>Прежний «Видео недоступно» — предсказанный режим отказа (hash / запрет встраивания), не дефект обработчика.</small></p></div>
+    <div class="vitem reveal"><span class="ic">✓</span><p>RuTube-шорт: рамка 9/16 применена верно.<small>Чёрные полосы — от горизонтального исходника внутри плеера; по решению A+ для горизонтального ролика ставится ratio="16/9".</small></p></div>
+    <div class="vitem warn reveal"><span class="ic">!</span><p>Замечание к тест-посту: под заголовком «ОК — вертикальное видео, рамка 9/16» виден плеер VK Видео.<small>Сверьте директиву секции: вероятно, стоит ::vk вместо ::ok. Это контент тест-поста, не код обработчиков.</small></p></div>
+  </div>
+</section>
+
+<section id="debt" style="--acc:var(--amber)">
+  <div class="kicker">Открыто решением владелицы</div>
+  <h2><span class="n">05</span>Известный долг — не блокирует</h2>
+  <div class="debts">
+    <div class="debt reveal"><h4><span class="dot"></span>VK hash</h4><p>v1 без hash: ролики «по ссылке» не играют, встраивание может быть запрещено. Поддержка — отдельной задачей; зафиксировано в docs/VK.md и открытых вопросах.</p></div>
+    <div class="debt reveal"><h4><span class="dot"></span>iframe title (WCAG)</h4><p>Отложено решением; заголовок плеера для скринридеров — отдельная итерация.</p></div>
+    <div class="debt reveal"><h4><span class="dot"></span>iframe sandbox</h4><p>Как эталон ::rutube — без sandbox; усиление отдельным решением, в TASK-006R не включалось.</p></div>
+    <div class="debt reveal"><h4><span class="dot"></span>warn «пустой oid или id»</h4><p>Строка оставлена как есть: дословно зафиксирована в контракте docs/VK.md; менять строку = менять контракт.</p></div>
+  </div>
+  <div class="card reveal" style="margin-top:18px">
+    <h3>Запись-дополнение к закрытию (808eaf6)</h3>
+    <pre class="md" id="mdText"></pre>
+    <div class="actions">
+      <button class="btn primary" id="copyMd2">Скопировать запись</button>
+      <button class="btn" id="dlMd2">Скачать .md</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ревью: Алиса (ассистент) · Владелица: Анна Чурашева · Коммиты через GitHub Desktop</span>
+  <span>reports/TASK-006-acceptance.html · офлайн, без зависимостей</span>
+</footer>
+</main>
+
+<div id="toast" role="status">Скопировано в буфер обмена</div>
+
+<script>
+(function(){
+  'use strict';
+  var MD = [
+    '## Приёмка TASK-006 / 006R / 006F (2026-12-16)',
+    '',
+    '- [x] TASK-006 — ::ok/::vk (4aaeb19): ревью PASS; CI SC и локаль: astro check 0/0/0 (70 файлов), build exit 0; warn 3/3 по контракту.',
+    '- [x] TASK-006R — resolveRatio / EMBED_RATIOS, &amp; в src vk/bilibili (8120354): ревью PASS, поведение и warn-строки не изменены.',
+    '- [x] TASK-006F — якорь-иконка 1em, плееры на всю колонку (347917d): визуальная приёмка владелицы PASS (16.12), гигантские иконки устранены.',
+    '- Тест-пост: реальные ссылки (2d8c822); VK играет после замены ролика; RuTube 9/16 — полосы от горизонтального исходника (контент, не код).',
+    '- Замечание к тест-посту: под «ОК — вертикальное видео, 9/16» виден плеер VK Видео — сверить директиву секции (::ok vs ::vk).',
+    '- Среда: Node 24.5.0, pnpm 10.33.0, astro 6.1.5; MaxListenersExceededWarning — шум dev-вотчера, не дефект.',
+    '- Открыто решением: VK hash (v1), iframe title (WCAG), sandbox — отложено; следующий кандидат платформы — Dzen (хелпер готов).',
+    '',
+    'Закрытие зафиксировано: 808eaf6. Протокол: reports/TASK-006-acceptance.html.'
+  ].join('\n');
+  document.getElementById('mdText').textContent = MD;
+
+  var root = document.documentElement;
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  var saved = read('rc-accept-theme');
+  if(saved){ root.setAttribute('data-theme', saved); }
+  var themeBtn = document.getElementById('theme');
+  function paintIcon(){
+    var light = root.getAttribute('data-theme') === 'light';
+    document.getElementById('themeIcon').innerHTML = light
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+      : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  }
+  paintIcon();
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next); store('rc-accept-theme', next); paintIcon();
+  });
+
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(id){ links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); }); }
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ setActive(e.target.id); } });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(s){ if(s){ spy.observe(s); } });
+  }
+  setActive('verdict');
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if(reduce || target === 0){ el.textContent = target; return; }
+    var t0 = null;
+    function step(t){
+      if(!t0){ t0 = t; }
+      var p = Math.min((t - t0) / 900, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if(p < 1){ requestAnimationFrame(step); }
+    }
+    requestAnimationFrame(step);
+  }
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(count);
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(count);
+  }
+
+  var toast = document.getElementById('toast'), tt = null;
+  function show(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  function copy(){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = MD; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      show(ok ? 'Скопировано — вставьте в PROGRESS.md' : 'Не удалось скопировать — используйте «Скачать .md»');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(MD).then(function(){ show('Скопировано — вставьте в PROGRESS.md'); }, fallback);
+    } else { fallback(); }
+  }
+  function download(){
+    var blob = new Blob([MD], {type:'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'TASK-006-priemka-2026-12-16.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    show('Файл TASK-006-priemka-2026-12-16.md сохранён');
+  }
+  ['copyMd','copyMd2'].forEach(function(id){ document.getElementById(id).addEventListener('click', copy); });
+  ['dlMd','dlMd2'].forEach(function(id){ document.getElementById(id).addEventListener('click', download); });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  addEventListener('beforeprint', function(){ document.querySelectorAll('details').forEach(function(d){ d.open = true; }); });
+
+  var expand = document.getElementById('expand'), allOpen = false;
+  expand.addEventListener('click', function(){
+    allOpen = !allOpen;
+    document.querySelectorAll('details').forEach(function(d){ d.open = allOpen; });
+    expand.textContent = allOpen ? 'Свернуть всё' : 'Развернуть всё';
+  });
+})();
+</script>
+</body>
+</html>
