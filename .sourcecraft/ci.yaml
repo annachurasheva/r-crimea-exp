@@ -2,7 +2,7 @@ on:
   push:
     - workflows: build-retypeset
       filter:
-        branches: ["master"]
+        branches: ["main"]
         paths:
           - "package.json"
           - "pnpm-lock.yaml"
