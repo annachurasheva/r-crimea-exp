@@ -85,6 +85,55 @@ const embedHandlers = {
       allowfullscreen loading="lazy"></iframe></figure>`
   },
 
+  // OK (ok.ru)
+  ok: (node) => {
+    const id = node.attributes?.id ?? ''
+    if (!id) {
+      console.warn('::ok: пустой id — блок не создан')
+      return undefined
+    }
+    if (!/^\d+$/.test(id)) {
+      console.warn(`::ok: некорректный id "${id}" — блок не создан`)
+      return undefined
+    }
+    let ratio = node.attributes?.ratio ?? '16/9'
+    if (!RUTUBE_RATIOS.includes(ratio)) {
+      console.warn(`::ok: неизвестный ratio "${ratio}" — заменён на 16/9`)
+      ratio = '16/9'
+    }
+    return `<figure><iframe src="https://ok.ru/videoembed/${id}"
+      style="width:100%;aspect-ratio:${ratio};border:0"
+      allow="clipboard-write; autoplay"
+      allowfullscreen loading="lazy"></iframe></figure>`
+  },
+
+  // VK (vk.com / vkvideo.ru)
+  vk: (node) => {
+    const oid = node.attributes?.oid ?? ''
+    const id = node.attributes?.id ?? ''
+    if (!oid || !id) {
+      console.warn('::vk: пустой oid или id — блок не создан')
+      return undefined
+    }
+    if (!/^-?\d+$/.test(oid)) {
+      console.warn(`::vk: некорректный oid "${oid}" — блок не создан`)
+      return undefined
+    }
+    if (!/^\d+$/.test(id)) {
+      console.warn(`::vk: некорректный id "${id}" — блок не создан`)
+      return undefined
+    }
+    let ratio = node.attributes?.ratio ?? '16/9'
+    if (!RUTUBE_RATIOS.includes(ratio)) {
+      console.warn(`::vk: неизвестный ratio "${ratio}" — заменён на 16/9`)
+      ratio = '16/9'
+    }
+    return `<figure><iframe src="https://vk.com/video_ext.php?oid=${oid}&id=${id}"
+      style="width:100%;aspect-ratio:${ratio};border:0"
+      allow="clipboard-write; autoplay"
+      allowfullscreen loading="lazy"></iframe></figure>`
+  },
+
   // Bilibili
   bilibili: (node) => {
     const bvid = node.attributes?.id ?? ''
