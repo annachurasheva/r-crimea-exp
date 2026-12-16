@@ -10,7 +10,7 @@ pin: 20
 toc: true
 lang: 'ru'
 authorIds:
-  - tetyana-s
+  - isaev-a-v
 ---
 
 ## Блок 1B: Слой B — живость (реальные публичные ролики владельца)

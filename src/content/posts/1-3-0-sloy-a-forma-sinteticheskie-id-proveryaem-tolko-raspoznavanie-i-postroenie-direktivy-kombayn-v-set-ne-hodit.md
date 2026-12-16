@@ -10,7 +10,7 @@ pin: 0
 toc: true
 lang: 'ru'
 authorIds:
-  - tetyana-s
+  - isaev-a-v
 ---
 
 ## Блок 1: Текст для поля «Контент» (слой A — форма)
