@@ -9,10 +9,10 @@ video.ts НЕ создаём: резолвер один — author.ts.
 content.config.ts:
 - authorSchema.type: enum + 'видеоролик'
 - authorSchema: callsign: z.string().optional(); upload_date: z.string().optional();
-  description: z.string().optional()
+  description: z.string().optional(); hash: z.string().optional()
 - posts schema: videoIds: z.array(z.string()).optional()
 author.ts:
-- AuthorData: union type + 'видеоролик'; callsign?, upload_date?, description?
+- AuthorData: union type + 'видеоролик'; callsign?, upload_date?, description?, hash?
 шапка authors.yaml:
 - в строку ТИПЫ добавить «видеоролик»
 - правило 7: «видеоролик» НЕ допускается в authorIds; только в videoIds;
@@ -48,7 +48,7 @@ export async function resolveVideoObjects(videoIds?: string[], rawBody?: string,
    rutube: https://rutube.ru/play/embed/{cs} | https://rutube.ru/video/{cs}/
    youtube: https://www.youtube.com/embed/{cs} | https://www.youtube.com/watch?v={cs}
    ok: https://ok.ru/videoembed/{cs} | https://ok.ru/video/{cs}
-   vk: https://vk.com/video_ext.php?oid=<oid>&id=<id> | https://vkvideo.ru/video{cs}
+   vk: https://vk.com/video_ext.php?oid=<oid>&id=<id>[&hash=<hash из record.hash, если задан>] | https://vkvideo.ru/video{cs}
 7) VideoObject: {'@type':'VideoObject', name: record.name,
    description: record.description обрезанный до 500 симв. (если задан;
    пуст — поле опускается; note в разметку НЕ идёт),

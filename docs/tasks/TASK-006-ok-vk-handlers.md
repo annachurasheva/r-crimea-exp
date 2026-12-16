@@ -20,10 +20,10 @@ warn-стиль сообщений и поведение при ошибках.
 - embed:  https://ok.ru/videoembed/{id}
 - watch:  https://ok.ru/video/{id}
 
-::vk{oid="O" id="I" ratio="16/9"}
+::vk{oid="O" id="I" [hash="H"] ratio="16/9"}
 - oid: целое, допускается минус (сообщество) — ^-?\\d+$
 - id:  только цифры — ^\\d+$
-- embed:  https://vk.com/video_ext.php?oid={oid}&id={id}
+- embed:  https://vk.com/video_ext.php?oid={oid}&id={id}[&hash={hash}] — hash дописывается ТОЛЬКО если атрибут задан и валиден; без него — embed без hash, warn НЕ ставится
 - watch:  https://vkvideo.ru/video{oid}_{id}
 
 ratio: те же допустимые значения и умолчание 16/9, что у ::rutube
@@ -80,3 +80,9 @@ lang: 'ru'
 
 ## Коммит для человека
 feat(embeds): ::ok and ::vk directive handlers (offline, ratio-aware); docs contracts
+
+## 6. Дополнение 2026-12-16 (решение владелицы)
+- hash ::vk — НЕобязательный атрибут-ключ доступа; embed с ним и без него — оба легальны, warn при отсутствии нет.
+- Валидация hash: hex 8-40; мусор — warn и отбрасывание ключа (не сборки). Правило меняется одной строкой — не бетон.
+- Параметры share-кода кроме oid/id/hash (hd и пр.) отбрасываются, как ?t= у rutube.
+- docs/VK.md: хосты vk.com и vk.ru отдают один плеер, канон — vk.com; контракт директивы стабилен при реорганизации доменов ВК; если плеер перестал играть при корректных oid/id — обновить hash в записи реестра.
