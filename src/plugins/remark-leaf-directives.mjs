@@ -124,8 +124,16 @@ const embedHandlers = {
       console.warn(`::vk: некорректный id "${id}" — блок не создан`)
       return undefined
     }
+    // TASK-006H: hash — необязательный ключ доступа (hex 8–40). Отсутствие
+    // легально — warn НЕ ставится; невалидное значение — warn и отброс.
+    let hash = node.attributes?.hash ?? ''
+    if (hash && !/^[0-9a-f]{8,40}$/i.test(hash)) {
+      console.warn(`::vk: некорректный hash "${hash}" — отброшен`)
+      hash = ''
+    }
+    const hashParam = hash ? `&amp;hash=${hash}` : ''
     const ratio = resolveRatio(node, 'vk')
-    return `<figure><iframe src="https://vk.com/video_ext.php?oid=${oid}&amp;id=${id}"
+    return `<figure><iframe src="https://vk.com/video_ext.php?oid=${oid}&amp;id=${id}${hashParam}"
       style="width:100%;aspect-ratio:${ratio};border:0"
       allow="clipboard-write; autoplay"
       allowfullscreen loading="lazy"></iframe></figure>`
