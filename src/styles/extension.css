@@ -257,3 +257,16 @@ lite-youtube {
 }
 /* против раздутия grid/flex-колонки intrinsic-шириной плеера */
 article, main, .prose, [class*="content"], [class*="post"] { min-width: 0; }
+
+/* TASK-006G3: директивные iframe в полную колонку независимо от shrink-wrap обёртки. */
+p:has(> figure), p:has(> iframe) { display: contents !important; }
+figure:has(> iframe), figure:has(> lite-youtube) {
+  display: block !important; width: 100% !important; max-width: 100% !important;
+  inline-size: 100% !important; margin-inline: 0 !important; float: none !important;
+}
+iframe[src*="rutube.ru"], iframe[src*="vk.com"], iframe[src*="ok.ru"] {
+  display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+}
+article, .prose, main, [class*="content"] {
+  width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+}
