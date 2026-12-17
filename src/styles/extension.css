@@ -230,3 +230,16 @@ article figure {
 article figure > iframe {
   width: 100%;
 }
+
+/* TASK-006G (ревью слоёв A/B): сырые share-iframe и ширина рамки под specificity темы. */
+article figure, .prose figure, main figure {
+  display: block !important; width: 100% !important; margin-inline: 0 !important;
+}
+article figure > iframe, .prose figure > iframe, main figure > iframe { width: 100% !important; }
+/* Сырые iframe из кода «Поделиться» (без style и без class): в колонку, 16/9, без overflow. */
+article iframe:not([style]):not([class]),
+.prose iframe:not([style]):not([class]),
+main iframe:not([style]):not([class]) {
+  width: 100% !important; height: auto !important; aspect-ratio: 16/9; max-width: 100%;
+}
+article, .prose, main { overflow-x: clip; }
