@@ -243,3 +243,17 @@ main iframe:not([style]):not([class]) {
   width: 100% !important; height: auto !important; aspect-ratio: 16/9; max-width: 100%;
 }
 article, .prose, main { overflow-x: clip; }
+
+/* TASK-006G2: containment на уровне элементов, а не обёртки; viewport без бокового уезда. */
+html, body { overflow-x: clip; }
+figure {
+  display: block !important; width: 100% !important; max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+figure > iframe, figure > lite-youtube { width: 100% !important; max-width: 100% !important; }
+lite-youtube {
+  display: block !important; width: 100% !important; max-width: 100% !important;
+  aspect-ratio: 16/9; height: auto !important;
+}
+/* против раздутия grid/flex-колонки intrinsic-шириной плеера */
+article, main, .prose, [class*="content"], [class*="post"] { min-width: 0; }
