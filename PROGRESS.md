@@ -39,8 +39,11 @@ Node 24.5.0 — проект НЕ корректен на Node 22. Команд�
 - [x] TASK-006F: CSS-щит темы — иконка-якорь заголовка 1em; плееры ratio на всю колонку — ревью пройден; визуальный PASS 2026-12-16; ЗАКРЫТ (docs/tasks/TASK-006F-theme-css-shield.md)
 - [ ] TASK-003R: VideoObject офлайн — резолвер в src/utils/author.ts (resolveVideoObjects); видео-резолв из реестра `src/data/authors.yaml`
       по образцу `authorIds`; сети нет
-- [ ] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
+- [~] TASK-004: комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
       открытые вопросы: r2be.ru, ?t=
+      Конвертер ссылок (rutube/vk/ok: голые ссылки и iframe, зеркало vk.ru, авто-ratio
+      шортсов) — реализован в `mdx-combine-clean2`, build 1.3.2 (коммит `652bb89d`;
+      отчёт `docs/tasks/ANSWER-TASK-004.md`). Открыто: `video_lib`, `r2be.ru`, `?t=`.
 - [ ] TASK-005: валидация validator.schema.org + «Проверка страниц» Вебмастера (шаг 5)
 
 ## Решение по шортам (2026-12-13, вариант A+)

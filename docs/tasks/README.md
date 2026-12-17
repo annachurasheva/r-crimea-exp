@@ -19,7 +19,9 @@
 - TASK-003R — VideoObject офлайн: резолвер `resolveVideoObjects` в
   `src/utils/author.ts`, видео из реестра `src/data/authors.yaml`; сети нет
 - TASK-004 — комбайн: video_lib + конвертер ссылок; авто-ratio для шорт-ссылок;
-  открытые вопросы r2be.ru и ?t=
+  открытые вопросы r2be.ru и ?t= — В РАБОТЕ: конвертер ссылок (rutube/vk/ok, голые
+  ссылки и iframe, зеркало vk.ru, авто-ratio шортсов) реализован в `mdx-combine-clean2`,
+  build 1.3.2 (коммит `652bb89d`; отчёт `docs/tasks/ANSWER-TASK-004.md`)
 - TASK-005 — валидация schema.org + Вебмастер (REGULATION шаг 5)
 - TASK-006 — обработчики ::ok и ::vk (offline, ratio; контракты docs/OK.md,
   docs/VK.md) — ЗАКРЫТ (коммит 4aaeb19; ревью + визуальный PASS 2026-12-16)
