@@ -3,7 +3,7 @@ title: "Тест: встраивание видео (ok / vk / rutube)"
 published: 2026-12-15
 tags:
   - тест
-draft: true
+draft: false
 lang: 'ru'
 ---
 

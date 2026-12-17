@@ -5,7 +5,7 @@ updated: 2026-12-16
 tags:
   - recipes
   - beauty recipes
-draft: true
+draft: false
 pin: 20
 toc: true
 lang: 'ru'
