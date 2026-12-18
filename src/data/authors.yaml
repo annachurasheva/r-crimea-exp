@@ -641,3 +641,36 @@
   predecessor: []
   parent_organization: ''
   location: ''
+
+# --- Персона: Татьяна Савченко (Tetyana_S) ---
+- id: tetyana-s
+  name: Савченко Татьяна
+  type: персона
+  credentials: биотехнолог, ароматерапевт, автор блогов о розах и эфиромасличных культурах
+  access: публичный
+  license_note: ''
+  link: https://blog.roses-crimea.ru
+  note: 'автор блогов «Roses Crimea», «Эфиромасличная роза. Крым.» и др.; интересы: ароматерапия, фитотерапия, традиционная медицина; в Blogger с апреля 2018 г.; e-mail: t79787883648@gmail.com'
+  url: https://blog.roses-crimea.ru
+  sameAs:
+    - https://rosessitecrimea.blogspot.com
+    - https://blog.roses-crimea.ru
+    - https://roses-fragrant.blogspot.com
+    - https://rose-2025.blogspot.com
+    - https://te79787883649.blogspot.com
+    - https://twitter.com/TATSAV
+    - https://www.facebook.com/Savchenkotat
+  image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdw1PcW6YLwzfYa1dz5AVXdwc2lQtSRsjafVjhSSCJ7cl32F4Gl0Xu2U7xWNoaIZmiYwhAkxyLx0zOgD0974KkuBWMthDb8alMcu9aZJkdX-RJ89VpTJFOk_X9-fm8cA/s288/ACg8ocLdYnFwZ9uG_eW6i61ol6A4vdI0Vtd17GPQT84JwHjtlg%3Ds288-c-no'
+  jobTitle: автор блога
+  affiliation: ''
+  schema_type: Person
+  legal_name: ''
+  alternate_name:
+    - Tetyana_S
+    - Татьяна С.
+  founding_date: ''
+  dissolution_date: ''
+  successor: ''
+  predecessor: []
+  parent_organization: ''
+  location: Крым
