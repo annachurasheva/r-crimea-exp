@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content'
+import { allLocales } from '@/config'
+import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { getLocationPath } from '@/i18n/path'
+import Layout from '@/layouts/Layout.astro'
+import { buildGuardianJsonLd, getGuardedLocations, resolveLocationById, type GuardianData } from '@/utils/registry'
+
+export async function getStaticPaths() {
+  const all = await getCollection('guardians')
+  const entries = all.flatMap(entry => (Array.isArray(entry.data) ? entry.data : [entry.data])) as GuardianData[]
+
+  return allLocales.flatMap(lang => entries.map(guardian => ({
+    params: { lang: getLangRouteParam(lang), id: guardian.id },
+    props: { guardian },
+  })))
+}
+
+interface Props {
+  guardian: GuardianData
+}
+
+const { guardian } = Astro.props
+const currentLang = getLangFromLocale(Astro.currentLocale)
+
+// Base location of the guardian (soft resolve; missing id warns + skips)
+const baseLocation = await resolveLocationById(guardian.base_location_id)
+const baseLocationUrl = baseLocation
+  ? new URL(getLocationPath(baseLocation.id, currentLang), Astro.url.origin).href
+  : undefined
+
+// Reverse lookup: locations guarded by this guardian
+const guardedLocations = await getGuardedLocations(guardian.id)
+
+// ONE JSON-LD block: the guardian entity (+ nested Place of its base, if any)
+const jsonLd = buildGuardianJsonLd(guardian, Astro.url.href, baseLocation, baseLocationUrl)
+---
+
+<Layout postDescription={guardian.note}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="heti">
+    <h1 class="post-title">{guardian.name}</h1>
+
+    <p class="c-secondary">{guardian.type}</p>
+    {guardian.location && <p>{guardian.location}</p>}
+    {guardian.note && <p class="c-secondary">{guardian.note}</p>}
+
+    <!-- Cross-links: locations guarded by this guardian (reverse lookup) -->
+    {guardedLocations.length > 0 && (
+      <section class="mt-8">
+        <h2>Опекаемые локации</h2>
+        <ul>
+          {guardedLocations.map(location => (
+            <li>
+              <a href={getLocationPath(location.id, currentLang)}>{location.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Layout>

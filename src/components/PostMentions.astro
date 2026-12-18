@@ -1,0 +1,33 @@
+---
+import type { Language } from '@/i18n/config'
+import { getGuardianPath, getLocationPath } from '@/i18n/path'
+import type { GuardianData, LocationData } from '@/utils/registry'
+
+interface Props {
+  locations: LocationData[]
+  guardians: GuardianData[]
+  lang: Language
+}
+
+const { locations, guardians, lang } = Astro.props
+
+const chipClass = [
+  'relative inline-block border border-secondary/25 rounded-full px-3.2 py-0.7 ring-secondary/80',
+  'transition-[colors,box-shadow] ease-out hover:(border-secondary/80 c-primary font-medium ring-0.2)',
+]
+---
+
+{(locations.length > 0 || guardians.length > 0) && (
+  <div class="no-heti mb-10.5 flex flex-wrap gap-x-3 gap-y-3.2">
+    {locations.map(location => (
+      <a href={getLocationPath(location.id, lang)} class:list={chipClass} title={location.note || ''}>
+        {location.name}
+      </a>
+    ))}
+    {guardians.map(guardian => (
+      <a href={getGuardianPath(guardian.id, lang)} class:list={chipClass} title={guardian.note || ''}>
+        {guardian.name}
+      </a>
+    ))}
+  </div>
+)}

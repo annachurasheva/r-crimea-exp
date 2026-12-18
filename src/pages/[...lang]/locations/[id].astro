@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content'
+import { allLocales } from '@/config'
+import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
+import { getGuardianPath } from '@/i18n/path'
+import Layout from '@/layouts/Layout.astro'
+import { buildLocationJsonLd, resolveGuardians, type LocationData } from '@/utils/registry'
+
+export async function getStaticPaths() {
+  const all = await getCollection('locations')
+  const entries = all.flatMap(entry => (Array.isArray(entry.data) ? entry.data : [entry.data])) as LocationData[]
+
+  return allLocales.flatMap(lang => entries.map(location => ({
+    params: { lang: getLangRouteParam(lang), id: location.id },
+    props: { location },
+  })))
+}
+
+interface Props {
+  location: LocationData
+}
+
+const { location } = Astro.props
+const currentLang = getLangFromLocale(Astro.currentLocale)
+
+// Direct guardians of this location (soft resolve; missing ids warn + skip)
+const guardians = await resolveGuardians(location.guardian_ids)
+
+// ONE JSON-LD block: the location's own Place entity (no other entities)
+const jsonLd = buildLocationJsonLd(location, Astro.url.href)
+---
+
+<Layout postDescription={location.note}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="heti">
+    <h1 class="post-title">{location.name}</h1>
+
+    <p class="c-secondary">{location.type}</p>
+    {location.location && <p>{location.location}</p>}
+    {location.note && <p class="c-secondary">{location.note}</p>}
+
+    <!-- Cross-links: guardians of this location -->
+    {guardians.length > 0 && (
+      <section class="mt-8">
+        <h2>Хранители</h2>
+        <ul>
+          {guardians.map(guardian => (
+            <li>
+              <a href={getGuardianPath(guardian.id, currentLang)}>{guardian.name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Layout>

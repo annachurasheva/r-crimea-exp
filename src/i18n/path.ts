@@ -33,6 +33,36 @@ export function getPostPath(slug: string, lang: Language): string {
 }
 
 /**
+ * Get path to a location anchor page with language support
+ *
+ * @param id Location id
+ * @param lang Current language code
+ * @returns Path to location page
+ */
+export function getLocationPath(id: string, lang: Language): string {
+  const locationPath = lang === defaultLocale
+    ? `/locations/${id}/`
+    : `/${lang}/locations/${id}/`
+
+  return base ? `${base}${locationPath}` : locationPath
+}
+
+/**
+ * Get path to a guardian anchor page with language support
+ *
+ * @param id Guardian id
+ * @param lang Current language code
+ * @returns Path to guardian page
+ */
+export function getGuardianPath(id: string, lang: Language): string {
+  const guardianPath = lang === defaultLocale
+    ? `/guardians/${id}/`
+    : `/${lang}/guardians/${id}/`
+
+  return base ? `${base}${guardianPath}` : guardianPath
+}
+
+/**
  * Generate localized path based on current language
  *
  * @param path Path to localize
