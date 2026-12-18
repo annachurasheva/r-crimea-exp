@@ -342,8 +342,4 @@ id вида `loc-…`/`grd-…` всегда безопасны без кавы�
 | Промпт Кодеру | `docs/tasks/TASK-007-locations-guardians.md` | исполнение в коде + приёмка |
 | Трекер | `PROGRESS.md` | строка от 2026-12-18: реестры роз (TASK-007) |
 
-**Коммиты (GitHub Desktop):**
-* Коммит 1 (данные + документы, до Кодера): `data+docs: locations/guardians registries; note draft for writer; TASK-007 prompt`.
-* Коммит 2 (после кода от Кодера): `feat(registries): units/cemeteries -> guardians/locations; anchor pages with per-marker JSON-LD; posts render mention-links only`.
 
-**Порядок работы:** коммит 1 → Кодер исполняет TASK-007 → коммит 2 → прогон dev+build в локали владелицей → ревью view-source якорных страниц и хвоста терминала.
