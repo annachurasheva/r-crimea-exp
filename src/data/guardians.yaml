@@ -1,0 +1,49 @@
+# ============================================================
+# РЕЕСТР ХРАНИТЕЛЕЙ ЛОКАЦИЙ (Single Source of Truth)
+# src/data/guardians.yaml — бывший units.yaml (переименован решением 2026-12-18).
+# Хранитель = ответственные + контактные лица локации высадки.
+# ТИПЫ ЗАПИСЕЙ (поле type, строго одно из):
+#   персона | организация | сообщество
+# ПРАВИЛА:
+#   1. id — СТРОГО УНИКАЛЕН между ВСЕМИ реестрами, префикс grd-
+#   2. base_location_id — ссылка на locations.yaml, если база хранителя сама
+#      является зарегистрированной локацией; иначе ''
+#   3. ПУСТО: строки '', массивы []
+# ============================================================
+
+# --- Хранитель: кафедра эфиромасличных культур КГАУ ---
+- id: grd-kagu-kafedra-efironos
+  name: Крымский агроуниверситет — кафедра эфиромасличных культур
+  type: организация
+  schema_type: CollegeOrUniversity
+  base_location_id: ''
+  contact_person: ''
+  phone: ''
+  email: ''
+  location: 'Республика Крым, Симферополь (кампус)'
+  url: ''
+  sameAs: []
+  image: ''
+  access: публичный
+  license_note: ''
+  note: 'до локации loc-rkb-pravaya-storona — 8 км; в планах ещё два поля: появятся как новые локации с тем же guardian_ids'
+  alternate_name:
+    - Кафедра эфиромасличных культур КГАУ
+
+# --- Хранитель: служки храма ---
+- id: grd-hram-sluzhki
+  name: Служки храма (Симферополь)
+  type: сообщество
+  schema_type: Organization
+  base_location_id: loc-hram-simferopol
+  contact_person: ''
+  phone: ''
+  email: ''
+  location: 'Республика Крым, Симферополь'
+  url: ''
+  sameAs: []
+  image: ''
+  access: публичный
+  license_note: ''
+  note: 'опекают loc-park-gorodskoy-pansionnyy; базируются при храме loc-hram-simferopol'
+  alternate_name: []

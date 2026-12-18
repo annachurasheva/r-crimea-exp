@@ -1,0 +1,63 @@
+# ============================================================
+# РЕЕСТР ЛОКАЦИЙ ВЫСАДКИ РОЗ (Single Source of Truth)
+# src/data/locations.yaml — бывший cemeteries.yaml (переименован
+# решением 2026-12-18; мемориальные данные остались в доноре fallen-cards).
+# ТИПЫ ЗАПИСЕЙ (поле type, строго одно из):
+#   частник | храм | монастырь | дендрарий | вуз | питомник | пансионат | парк | поле | прочее
+# ПРАВИЛА (общие — docs/REGISTRIES-GUIDE-V2.md, специальные — docs/NOTE-ROSES-REGISTRIES.md):
+#   1. id — СТРОГО УНИКАЛЕН между ВСЕМИ реестрами, префикс loc-
+#   2. ДАТЫ без кавычек, YYYY-MM-DD
+#   3. ПУСТО: строки '', массивы []
+#   4. guardian_ids — мягкие ссылки на guardians.yaml (soft resolve)
+# ============================================================
+
+# --- Локация: поле высадки у РКБ, правая сторона ---
+- id: loc-rkb-pravaya-storona
+  name: Поле высадки у Республиканской клинической больницы (правая сторона)
+  type: поле
+  location: 'Республика Крым, Симферополь, правая сторона от корпуса РКБ'
+  coordinates: ''
+  planted_date: ''
+  guardian_ids:
+    - grd-kagu-kafedra-efironos
+  url: ''
+  sameAs: []
+  image: ''
+  access: публичный
+  license_note: ''
+  note: 'хранитель в 8 км от локации — совпадение хранителя с локацией не требуется'
+  schema_type: Place
+
+# --- Локация: парк городской (пансионный) ---
+- id: loc-park-gorodskoy-pansionnyy
+  name: Парк городской (пансионный)
+  type: парк
+  location: 'Республика Крым, городской парк при пансионате'
+  coordinates: ''
+  planted_date: ''
+  guardian_ids:
+    - grd-hram-sluzhki
+  url: ''
+  sameAs: []
+  image: ''
+  access: публичный
+  license_note: ''
+  note: 'хранитель — служки храма (база хранителя — loc-hram-simferopol)'
+  schema_type: Place
+
+# --- Локация: храм (база служек) ---
+- id: loc-hram-simferopol
+  name: Храм (Симферополь)
+  type: храм
+  location: 'Республика Крым, Симферополь'
+  coordinates: ''
+  planted_date: ''
+  guardian_ids:
+    - grd-hram-sluzhki
+  url: ''
+  sameAs: []
+  image: ''
+  access: публичный
+  license_note: ''
+  note: 'базовая локация хранителя grd-hram-sluzhki; розы высажены при храме'
+  schema_type: Place
