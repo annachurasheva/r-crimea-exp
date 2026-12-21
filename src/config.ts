@@ -172,7 +172,7 @@ export const themeConfig: ThemeConfig = {
       },
       {
         name: 'Dzen',
-        url: 'https://dzen.ru/memorial_korpech_crimea',
+        url: 'https://dzen.ru/anna_roses_crimea',
       },
       {
         name: 'Email',

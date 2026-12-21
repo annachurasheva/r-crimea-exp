@@ -47,9 +47,15 @@ export interface GuardianData {
 }
 
 /** Flatten a registry collection (single YAML list) into a typed array. */
+// TASK-007-FIX: getCollection с union-ключом ('locations' | 'guardians') возвращает
+// union списков записей; TS не может вывести единый тип flatMap — снимаем через
+// unknown[] и один каст на выходе. Поведение не меняется, только типы.
 async function loadRegistry<T extends { id: string }>(collection: 'locations' | 'guardians'): Promise<T[]> {
   const all = await getCollection(collection)
-  return all.flatMap(entry => (Array.isArray(entry.data) ? entry.data : [entry.data])) as T[]
+  const flat: unknown[] = all.flatMap(
+    entry => (Array.isArray(entry.data) ? entry.data : [entry.data]) as unknown[],
+  )
+  return flat as T[]
 }
 
 /**
