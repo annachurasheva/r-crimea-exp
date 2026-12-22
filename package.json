@@ -1,9 +1,9 @@
 {
-  "name": "memorial-korpech-crimea",
+  "name": "roses-crimea",
   "type": "module",
   "version": "1.0.0",
   "packageManager": "pnpm@10.33.0",
-  "repository": "https://github.com/annachurasheva/memorial-korpech-crimea",
+  "repository": "https://gitverse.ru/annachurasheva/roses-crimea",
   "scripts": {
     "dev": "astro check && astro dev",
     "build": "astro check && astro build && pnpm apply-lqip",
