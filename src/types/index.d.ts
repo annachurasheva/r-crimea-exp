@@ -82,6 +82,7 @@ export interface ThemeConfig {
       userID?: string
     }
     apiflashKey?: string
+    yandexMetrikaID?: string
   }
   footer: {
     links: {
