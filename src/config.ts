@@ -4,17 +4,17 @@ export const themeConfig: ThemeConfig = {
   // SITE INFORMATION >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> START
   site: {
     // site title
-    title: 'Мемориал Корпечь, Крым',
+    title: '<<SITE-TITLE>>',
     // site subtitle
-    subtitle: 'Памяти павших в ВОВ',
+    subtitle: '<<SITE-SUBTITLE>>',
     // site description
-    description: 'Списки павших. Крым Фронт 1-1942',
+    description: '<<SITE-DESCRIPTION>>',
     // use i18n title/subtitle/description from src/i18n/ui.ts instead of static ones above
     i18nTitle: false, // true | false
     // author name
     author: 'Anna Churasheva',
     // site url
-    url: 'https://mem-2026.sourcecraft.site',
+    url: '<<SITE-URL>>',
     // base path
     // root directory for all pages and assets
     base: '/', // e.g., '/blog', '/docs'
@@ -22,7 +22,7 @@ export const themeConfig: ThemeConfig = {
     // recommended formats: svg, png or ico
     favicon: '/icons/favicon.ico', // or https://example.com/favicon.svg
     // author emails
-    emails: ['annachurashevaoutlook@yandex.ru', '79787883649@ya.ru'],
+    emails: ['79787883649@ya.ru'],
   },
   // SITE INFORMATION >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> END
 
@@ -159,6 +159,9 @@ export const themeConfig: ThemeConfig = {
     // generate website screenshots for open graph images
     // get your access key at: https://apiflash.com/
     apiflashKey: '966105f9349d4e15b302ea1764aaebd0',
+    // yandex metrika counter ID
+    // https://metrika.yandex.ru
+    yandexMetrikaID: '115246496',
   },
   // SEO SETTINGS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> END
 

@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions'
+import katexCSS from 'katex/dist/katex.min.css?url'
 import { allLocales, base, defaultLocale, themeConfig } from '@/config'
 import { ui } from '@/i18n/ui'
 import { getPageInfo } from '@/utils/page'
@@ -29,8 +30,8 @@ const lang = currentLang === defaultLocale ? '' : `${currentLang}/`
 // Site Configuration
 const { title, subtitle, description, i18nTitle, author, favicon } = themeConfig.site
 const { mode: defaultMode, light: { background: lightMode }, dark: { background: darkMode } } = themeConfig.color
-const { reduceMotion } = themeConfig.global
-const { verification = {}, twitterID = '', googleAnalyticsID = '', umamiAnalyticsID = '', apiflashKey = '' } = themeConfig.seo ?? {}
+const { katex: katexEnabled, reduceMotion } = themeConfig.global
+const { verification = {}, twitterID = '', googleAnalyticsID = '', umamiAnalyticsID = '', apiflashKey = '', yandexMetrikaID = '' } = themeConfig.seo ?? {}
 const { google = '', bing = '', yandex = '', baidu = '', zen = '' } = verification
 const { customGoogleAnalyticsJS = '', customUmamiAnalyticsJS = '' } = themeConfig.preload ?? {}
 
@@ -47,7 +48,7 @@ const pageImage = postSlug
   ? new URL(`${base}/og/${postSlug}.png`, Astro.url.origin)
   : apiflashKey
     ? `https://api.apiflash.com/v1/urltoimage?access_key=${apiflashKey}&url=${Astro.url}&format=png&width=1500&height=788&ttl=259200&wait_until=network_idle&no_tracking=true`
-    : `https://api.apiflash.com/v1/urltoimage?access_key=02a837b6188f4ba0a7fd9fbeff03a83e&url=https://retypeset.radishzz.cc/${lang}&format=png&width=1500&height=788&ttl=604800&wait_until=network_idle&no_tracking=true`
+    : undefined
 ---
 
 <head>
@@ -69,6 +70,7 @@ const pageImage = postSlug
 <link rel="preload" href={`${base}/fonts/Snell-Bold-SF.woff2`} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={`${base}/fonts/STIX-VF.woff2`} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={`${base}/fonts/STIX-Italic-VF.woff2`} as="font" type="font/woff2" crossorigin />
+{katexEnabled && <link rel="stylesheet" href={katexCSS} media="print" onload={`this.media='all'`} />}
 
 <!-- Site Links -->
 <link rel="canonical" href={Astro.url} />
@@ -88,7 +90,7 @@ const pageImage = postSlug
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
-<meta property="og:image" content={pageImage} />
+{pageImage && <meta property="og:image" content={pageImage} />}
 <meta name="twitter:card" content="summary_large_image" />
 {twitterID && <meta name="twitter:site" content={twitterID} />}
 
@@ -248,38 +250,42 @@ const pageImage = postSlug
   />
 )}
 
-<!-- Yandex.Metrika counter (счётчик 109911463) -->
-<script is:inline>
-(function (m, e, t, r, i, k, a) {
-  m[i] = m[i] || function (...args) {
-    (m[i].a = m[i].a || []).push(...args)
-  }
-  m[i].l = 1 * new Date()
-  for (let j = 0; j < document.scripts.length; j++) {
-    if (document.scripts[j].src === r) {
-      return
-    }
-  }
-  k = e.createElement(t)
-  a = e.getElementsByTagName(t)[0]
-  k.async = 1
-  k.src = r
-  a.parentNode.insertBefore(k, a)
-})(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=109911463', 'ym')
-ym(109911463, 'init', {
-  ssr: true,
-  webvisor: true,
-  clickmap: true,
-  ecommerce: 'dataLayer',
-  referrer: document.referrer,
-  url: location.href,
-  accurateTrackBounce: true,
-  trackLinks: true,
-})
-</script>
-<noscript>
-  <div><img src="https://mc.yandex.ru/watch/109911463" style="position:absolute; left:-9999px;" alt="" /></div>
-</noscript>
+<!-- Yandex.Metrika counter -->
+{yandexMetrikaID && (
+  <>
+    <script is:inline define:vars={{ yandexMetrikaID }}>
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function (...args) {
+        (m[i].a = m[i].a || []).push(...args)
+      }
+      m[i].l = 1 * new Date()
+      for (let j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return
+        }
+      }
+      k = e.createElement(t)
+      a = e.getElementsByTagName(t)[0]
+      k.async = 1
+      k.src = r
+      a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + yandexMetrikaID, 'ym')
+    ym(yandexMetrikaID, 'init', {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: 'dataLayer',
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true,
+    })
+    </script>
+    <noscript>
+      <div><img src={`https://mc.yandex.ru/watch/${yandexMetrikaID}`} style="position:absolute; left:-9999px;" alt="" /></div>
+    </noscript>
+  </>
+)}
 <!-- /Yandex.Metrika counter -->
 
 </head>
