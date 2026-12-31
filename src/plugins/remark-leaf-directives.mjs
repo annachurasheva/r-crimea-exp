@@ -139,6 +139,24 @@ const embedHandlers = {
       allowfullscreen loading="lazy"></iframe></figure>`
   },
 
+  // Dzen (dzen.ru)
+  dzen: (node) => {
+    const id = node.attributes?.id ?? ''
+    if (!id) {
+      console.warn('::dzen: пустой id — блок не создан')
+      return undefined
+    }
+    if (!/^[A-Za-z0-9_-]{6,64}$/.test(id)) {
+      console.warn(`::dzen: некорректный id "${id}" — блок не создан`)
+      return undefined
+    }
+    const ratio = resolveRatio(node, 'dzen')
+    return `<figure><iframe src="https://dzen.ru/embed/${id}?from_block=partner&amp;from=zen&amp;mute=0&amp;autoplay=0&amp;tv=0"
+      style="width:100%;aspect-ratio:${ratio};border:0"
+      allow="fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media"
+      allowfullscreen loading="lazy"></iframe></figure>`
+  },
+
   // Bilibili
   bilibili: (node) => {
     const bvid = node.attributes?.id ?? ''
