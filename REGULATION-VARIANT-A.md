@@ -44,3 +44,69 @@
 3. **Коммит.** Вы написали «Ваш план я буду коммитить в ветку `clean-gitverse-astro7`». Значит, мне **создать ветку `clean-gitverse-astro7` (от `clean-gitverse`) и разместить в ней документ + реализацию без коммита** (закоммитите вы сами)? Или всё же закоммитить мне?
 
 После вашего ответа создам ветку `clean-gitverse-astro7` от `clean-gitverse` и размещу регламент и реализацию ровно в согласованных рамках.
+
+--- 
+
+Принято, спасибо за ответы. Фиксирую:
+
+- **Ветка `clean-gitverse` — рабочая, не травмируем.** Новую ветку делаете вы, от её текущего состояния.
+- **Целевое состояние — Astro 7**: канонический lock + `package.json` приносите вы в новую ветку.
+- **Дальше:** вы создаёте ветку → добавляете Astro 7 lock + `package.json` → пуш → зовёте меня.
+
+Ниже — готовое содержимое для `/REGULATION-VARIANT-A.md` (включая дописку со списком git-команд). Я ничего в репозитории не создавал и не коммитил — вы сохраните этот текст сами и выполните действия в локале.
+
+Ключевой ответ на ваш вопрос: **базовый коммит для новой ветки — это tip ветки `clean-gitverse`, т.е. `26f4575`** («chore: drop donor-ref artifacts, clear apiflash key, remove unused lang const»). Возвращаться «назад» по истории не нужно — рабочая точка и есть HEAD этой ветки.
+
+---
+
+## Содержимое `REGULATION-VARIANT-A.md`
+
+`
+
+bash
+# 0) Свежие ссылки и переход на рабочую ветку
+git fetch --all --prune
+git switch clean-gitverse
+git pull --ff-only
+
+# 1) Убедиться, что стоим на нужном коммите (26f4575)
+git log -1 --oneline
+# ожидаем: 26f4575 chore: drop donor-ref artifacts, clear apiflash key, remove unused lang const
+
+# 2) Создать новую ветку от ТЕКУЩЕГО коммита clean-gitverse (не травмируя её)
+git switch -c clean-gitverse-astro7
+# эквивалент: git checkout -b clean-gitverse-astro7
+
+bash
+> git switch -c clean-gitverse-astro7 26f4575
+>
+
+bash
+# 3) Заменить файлы на канонические версии (через редактор / копирование):
+#    pnpm-lock.yaml   <- канонический lock Astro 7
+#    package.json     <- канонический package.json Astro 7
+
+# 4) Проверить, что изменилось именно то, что нужно
+git status
+git diff --stat
+
+bash
+# 5) Добавить файлы в индекс
+git add package.json pnpm-lock.yaml
+
+# 6) Коммит (Conventional Commits)
+git commit -m "chore(deps): switch to canonical Astro 7 lock and package.json (Variant A)"
+
+# 7) Опубликовать ветку
+git push -u origin clean-gitverse-astro7
+
+bash
+git switch clean-gitverse        # вернуться на рабочую ветку
+# при необходимости удалить экспериментальную ветку:
+git branch -D clean-gitverse-astro7
+
+`
+
+---
+
+Если после вашего пуша ветку `clean-gitverse-astro7` нужно будет поправить/дополнить (сверить specs, вернуть `unified`-блок, оформить приёмку) — просто напишите, и я продолжу уже по факту содержимого ветки.
