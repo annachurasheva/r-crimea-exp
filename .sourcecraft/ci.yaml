@@ -22,7 +22,7 @@ workflows:
           # Цепочка install -> patch -> build держится в одном кубике,
           # чтобы изменения в node_modules не потерялись.
           - name: install-and-build
-            image: node:24.5.0
+            image: node:24.6.0
             script:
               - corepack enable
               - corepack prepare pnpm@10.33.0 --activate
