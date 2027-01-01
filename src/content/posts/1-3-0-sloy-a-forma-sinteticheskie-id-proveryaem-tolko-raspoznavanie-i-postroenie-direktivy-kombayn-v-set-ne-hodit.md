@@ -15,6 +15,10 @@ authorIds:
 
 ## Блок 1: Текст для поля «Контент» (слой A — форма)
 
+[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3597.JPG)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3597.JPG)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3598.JPG)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3598.JPG)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3599.JPG)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3599.JPG)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3600.JPG)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3600.JPG)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3601.JPG)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3601.JPG)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3602.jpg)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3602.jpg)[![Братская могила советских воинов 1942, с.Тулумчак (нежил.)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3603.jpg)](https://web.archive.org/web/20161026040347im_/http://memento-sevastopol.ru/images/big3603.jpg)
+
+Мой отец, Иван Андреевич Балобанов (1907 г.р.) и еще 24 водителя вместе с техникой добровольцами уходили на фронт 26 июня 1941 года. Железнодорожный состав из открытых платформ вместе с призывниками ![Изображение](https://web.archive.org/web/20170517192249im_/http://bospor.com.ua/photos/article/2017/6785-preview.jpg)отправлялся со ст. Агрыз Казанской железной дороги на Москву.
+
 === ТЕСТ 1: RuTube video голой строкой ===  
 ::rutube{id="b3b915154715af61381fb9d7b139d8df"}
 
@@ -23,6 +27,8 @@ authorIds:
 
 === ТЕСТ 3: RuTube embed-iframe ===
 
+![Ак-Монай. Степь](./_images/big2845.jpg)
+
 === ТЕСТ 4: VK Video ([vkvideo.ru](http://vkvideo.ru/)) голой строкой ===  
 ::vk{oid="-12345678" id="456239017"}
 
@@ -30,6 +36,8 @@ authorIds:
 ::vk{oid="-12345678" id="456239017"}
 
 === ТЕСТ 6A: VK embed-iframe БЕЗ hash ===
+
+![Корпечь. Некрополь](./_images/korpech_orig.jpg)
 
 === ТЕСТ 6B: VK embed-iframe С hash ===
 
