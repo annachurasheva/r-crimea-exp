@@ -47,8 +47,8 @@ export const { getStaticPaths, GET } = await OGImageRoute({
       },
     },
     fonts: [
-      './og-fonts/NotoSansSC-Regular.otf',
-      './og-fonts/NotoSansSC-Bold.otf',
+      './public/fonts/NotoSansSC-Bold.otf',
+      './public/fonts/NotoSansSC-Regular.otf',
     ],
     bgGradient: [[242, 241, 245]],
   }),
