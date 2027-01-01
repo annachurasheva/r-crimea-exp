@@ -50,9 +50,6 @@ export const { getStaticPaths, GET } = await OGImageRoute({
       './og-fonts/NotoSansSC-Regular.otf',
       './og-fonts/NotoSansSC-Bold.otf',
     ],
-    bgImage: {
-      path: './public/icons/1200x630_logo.png',
-    },
     bgGradient: [[242, 241, 245]],
   }),
 })
