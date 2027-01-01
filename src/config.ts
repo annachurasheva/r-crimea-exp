@@ -14,10 +14,10 @@ export const themeConfig: ThemeConfig = {
     // author name
     author: 'Anna Churasheva',
     // site url
-    url: 'https://roses-crimea.htmlkin.ru/',
+    url: 'https://st79787883648.sourcecraft.site/',
     // base path
     // root directory for all pages and assets
-    base: '/', // e.g., '/blog', '/docs'
+    base: '/r-crimea', // e.g., '/blog', '/docs'
     // favicon url
     // recommended formats: svg, png or ico
     favicon: '/icons/favicon.ico', // or https://example.com/favicon.svg
